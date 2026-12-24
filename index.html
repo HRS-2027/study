@@ -99,20 +99,38 @@ details{border-top:1.5px solid var(--line);padding-top:6px}summary{font-weight:6
  header{height:58px;padding:0 16px}main{padding:12px 16px calc(104px + env(safe-area-inset-bottom,0px))}#notes{padding:12px 16px 0}h2{font-size:28px}
  nav{position:fixed;inset:auto 0 0;margin:0;background:light-dark(#fff,#1b1824);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;gap:2px;color:var(--ink);z-index:6}
  nav button{flex:1;flex-direction:column;gap:2px;padding:5px 2px;min-height:54px;position:relative}nav button span{font-size:13px}nav em{position:absolute;top:6px;right:calc(50% - 18px)}
- .off svg{display:none}.off p{font-size:16px}.pan{padding:18px}.two,.steps,.pair{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.stats .hot{grid-column:1/-1}
+ .pan{padding:18px}.two,.steps,.pair{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.stats .hot{grid-column:1/-1}
  .item{grid-template-columns:112px minmax(0,1fr)}.item .row{grid-column:1/-1}.tiles{grid-template-columns:1fr 1fr}.stats .num{font-size:27px;white-space:normal}.stats .hot .num{font-size:44px}.week{gap:5px;height:200px}.week em{font-size:13px}
 }
+/* home: one question, one button */
+#opt{border-color:transparent;padding:0 14px;color:inherit;margin-left:-14px}#opt:hover{background:light-dark(#18151f14,#ffffff14)}
+.side{background:var(--pan);border-radius:var(--r);padding:24px;gap:16px}
+#setup h2{font-size:24px}#setup h2 label{margin:0;font-weight:inherit}#under{text-align:center;display:grid;gap:4px}
+.studio:not(.calm) .art,.studio:not(.calm) #under .row,.busy #under,.busy .art{display:none}
+.studio.calm{grid-template-columns:minmax(0,600px);justify-content:center}
+.calm .stage,.calm:not(.busy) .dial{display:none}.calm .left{order:2}
+.calm .side{background:none;padding:clamp(4px,3.5vh,44px) 0 0;gap:20px}
+.calm #setup{gap:18px}.calm #setup h2{font-size:clamp(33px,5vw,52px);text-align:center;letter-spacing:-.02em}
+.calm #subject{min-height:64px;font-size:20px;border-radius:18px;text-align:center;background:var(--pan)}.calm .seg{background:var(--pan)}.calm .seg button{min-height:50px;font-size:16px}
+.calm .big{min-height:68px;font-size:21px;border-radius:18px}
+.art{display:flex;justify-content:center}.art svg{width:min(280px,60%);height:auto}
+.calm.busy .dial{width:min(340px,80%)!important}.calm.busy .num{font-size:84px!important}
+.calm .strip{text-align:center;margin-top:0}
+dialog{border:0;padding:24px;margin:0 0 0 auto;width:min(420px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px #0006;overflow:auto}
+dialog[open]{display:grid;gap:18px;align-content:start}dialog::backdrop{background:#0b0911a6}
+.ph{display:flex;justify-content:space-between;align-items:center}.ph button{border-color:transparent;padding:0;width:46px}dialog h3{border-top:1.5px solid var(--line);padding-top:18px}
+@media(max-width:760px){header{gap:8px}#opt{margin-left:auto;margin-right:-10px}.art svg{width:200px}.calm #plan button{font-size:15px;padding:0 2px}#under .row{gap:0}#under .quiet{font-size:15px;padding:0 10px}}
+@media(max-height:820px){.art svg{width:180px}.calm .side{padding-top:8px;gap:16px}.calm #setup{gap:15px}}@media(max-height:640px){.calm .art{display:none}}
 </style>
 </head>
 <body>
 <header><h1><i></i>Study recorder</h1>
 <nav aria-label="Main">
-  <button data-go="study"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3v8l-6-3"/></svg><span>Study</span><em id="dot" hidden></em></button>
-  <button data-go="room"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2 .8 3 2.7 3 5.5"/></svg><span>Room</span></button>
+  <button data-go="study"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3v8l-6-3"/></svg><span>Home</span><em id="dot" hidden></em></button>
+  <button data-go="room"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2 .8 3 2.7 3 5.5"/></svg><span>Friends</span></button>
   <button data-go="videos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Videos</span></button>
   <button data-go="progress"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Progress</span></button>
-  <button data-go="tube"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 17v3h16v-3"/></svg><span>YouTube</span></button>
-</nav></header>
+</nav><button id="opt" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Options</span></button></header>
 <div id="notes">
   <div class="note"><p id="msg" role="status" hidden></p><button aria-label="Close" data-shut>&#10005;</button></div>
   <div class="note"><p id="roomMsg" role="status" hidden></p><button aria-label="Close" data-shut>&#10005;</button></div>
@@ -122,44 +140,34 @@ details{border-top:1.5px solid var(--line);padding-top:6px}summary{font-weight:6
   <div class="send" id="queue" hidden><b id="queueText"></b><button type="button" class="yes" id="queueGo">Upload now</button></div>
 </div>
 <main>
-<section data-page="study"><div class="studio">
-  <div>
+<section data-page="study"><div class="studio calm" id="studio">
+  <div class="left">
     <div class="stage">
       <video id="cam" autoplay muted playsinline class="mirror"></video>
-      <div class="off" id="off">
-        <svg viewBox="0 0 330 180" aria-hidden="true"><path d="M112 52l-62 112h176z" fill="#ffe545" opacity=".2"/><ellipse cx="58" cy="164" rx="34" ry="7" fill="#18151f"/><path d="M58 160V84l46-40" fill="none" stroke="#a99cc6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="84" r="7" fill="#cfc6e2"/><path d="M92 28l46 30-30 26q-26-22-16-56z" fill="#ff4774"/><path d="M92 28l46 30-8 7-42-22z" fill="#ff86a4"/><path d="M118 160q34-16 62-2 28-14 62 2v-26q-34-14-62 1-28-15-62-1z" fill="#fff"/><path d="M180 135v23q28-14 62 2v-26q-34-14-62 1z" fill="#ded6ee"/><path d="M130 142q22-7 40 0M130 150q22-7 40 0M192 142q22-7 40 0M192 150q22-7 40 0" stroke="#a99cc6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M262 118h38v34q0 12-12 12h-14q-12 0-12-12z" fill="#ffe545"/><path d="M300 126q16 0 16 12t-16 12" fill="none" stroke="#ffe545" stroke-width="6"/><path d="M262 118h14v46h-2q-12 0-12-12z" fill="#fff3a0"/></svg>
-        <p id="offText">Check that you and your desk are in the frame.</p>
-        <button id="camOn">Turn on camera</button>
-      </div>
       <button id="camOff" hidden>Turn off camera</button>
       <div class="badge" id="badge" hidden><i></i><span id="badgeText"></span></div>
     </div>
     <div class="strip" id="strip" hidden><p class="fine" id="stripText"></p><div class="tiles" id="tiles"></div></div>
   </div>
-  <aside class="pan side">
+  <aside class="side">
+    <div class="art" id="off"><svg viewBox="0 0 330 180" aria-hidden="true"><path d="M112 52l-62 112h176z" fill="#ffe545" opacity=".2"/><ellipse cx="58" cy="164" rx="34" ry="7" fill="#18151f"/><path d="M58 160V84l46-40" fill="none" stroke="#a99cc6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="84" r="7" fill="#cfc6e2"/><path d="M92 28l46 30-30 26q-26-22-16-56z" fill="#ff4774"/><path d="M92 28l46 30-8 7-42-22z" fill="#ff86a4"/><path d="M118 160q34-16 62-2 28-14 62 2v-26q-34-14-62 1-28-15-62-1z" fill="#ece4fa"/><path d="M180 135v23q28-14 62 2v-26q-34-14-62 1z" fill="#ded6ee"/><path d="M130 142q22-7 40 0M130 150q22-7 40 0M192 142q22-7 40 0M192 150q22-7 40 0" stroke="#a99cc6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M262 118h38v34q0 12-12 12h-14q-12 0-12-12z" fill="#ffe545"/><path d="M300 126q16 0 16 12t-16 12" fill="none" stroke="#ffe545" stroke-width="6"/><path d="M262 118h14v46h-2q-12 0-12-12z" fill="#fff3a0"/></svg></div>
     <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="0 100"/></svg><div class="num" id="count">25:00</div><div id="phase">Ready to focus</div></div>
     <p id="now" hidden></p>
     <div id="setup">
-      <div><label for="subject">What are you studying?</label><input type="text" id="subject" maxlength="80" placeholder="Physics, chapter 4" autocomplete="off"></div>
-      <div><span class="lab">Record as</span><div class="seg" id="mode"></div><p class="hint" id="modeHint"></p></div>
-      <div><span class="lab">Focus and break</span><div class="seg" id="plan"></div></div>
-      <details><summary>Camera and sound</summary><div class="more">
-        <div><label for="device">Camera</label><select id="device"><option value="">Default camera</option></select></div>
-        <div id="vidOpts"><label for="quality">Quality</label><select id="quality"><option value="480">480p, about 0.5 GB an hour</option><option value="720">720p, about 1.1 GB an hour</option><option value="1080">1080p, about 2.3 GB an hour</option></select><label class="tick" style="margin-top:6px"><input type="checkbox" id="mic">Record sound</label></div>
-        <div id="lapOpts"><label for="every">Take a picture</label><select id="every"><option value="1">Every second</option><option value="2">Every 2 seconds</option><option value="5">Every 5 seconds</option><option value="10">Every 10 seconds</option></select><label class="tick" style="margin-top:6px"><input type="checkbox" id="stamp">Show study time on the video</label></div>
-        <label class="tick"><input type="checkbox" id="skipBreak">Stop filming during breaks</label>
-        <label class="tick"><input type="checkbox" id="auto">Save videos to Downloads when I finish</label>
-      </div></details>
+      <h2><label for="subject">What are you studying?</label></h2>
+      <input type="text" id="subject" maxlength="80" placeholder="Physics, chapter 4" autocomplete="off">
+      <div class="seg" id="plan" role="group" aria-label="How long"></div>
     </div>
     <button class="go big" id="start">Start studying</button>
+    <div id="under"><p class="fine" id="sum"></p><div class="row" style="justify-content:center"><button type="button" class="quiet" id="camOn">Check my camera first</button><button type="button" class="quiet" data-go="room" id="toRoom">Study with friends</button></div></div>
     <div class="live" id="live" hidden><button class="big" id="pause" hidden>Pause</button><button class="go big" id="finish" hidden>Finish and save</button></div>
   </aside>
 </div></section>
 
 <section data-page="room" class="page room" hidden>
-  <div id="lobby"><h2>Study with friends</h2><p class="sub">Up to 6 people on camera, with no sound. Nobody gets in until the room owner says yes.</p>
+  <div id="lobby"><h2 id="lobbyT">Study with friends</h2><p class="sub">Up to 6 people on camera, with no sound. Nobody gets in until the room owner says yes.</p>
     <div class="pan" style="margin-top:20px"><label for="myName">Your first name</label><input type="text" id="myName" maxlength="24" autocomplete="off" placeholder="Asha" style="max-width:420px"></div>
-    <div class="two"><div class="pan"><h3>Open your room</h3><p class="fine">You get one code that stays the same, so friends can come back every day.</p><button class="go" id="make" type="button">Create a room</button></div>
+    <div class="two"><div class="pan" id="openCard"><h3>Open your room</h3><p class="fine">You get one code that stays the same, so friends can come back every day.</p><button class="go" id="make" type="button">Create a room</button></div>
     <form class="pan" id="joinForm"><h3>Join a friend</h3><div><label for="codeIn">Room code</label><input type="text" id="codeIn" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="abcd-efgh-jk"></div><button id="join">Join</button></form></div>
     <p class="fine" style="margin-top:16px">Your recording only ever films you. It goes to the room owner only if you agree each time.</p></div>
   <div id="inside" hidden><h2>Your study room</h2><div class="pan" style="margin-top:20px"><span class="fine" id="codeLab">Room code</span><div class="code" id="code"></div><div class="row" style="margin-top:18px"><button type="button" class="go" id="copy">Copy invite</button><button type="button" data-go="study">Go to camera</button><button type="button" id="recode">Get a new code</button><button type="button" class="quiet" id="leave">Leave room</button></div></div><p class="sub" id="how" style="margin-top:16px"></p></div>
@@ -179,15 +187,29 @@ details{border-top:1.5px solid var(--line);padding-top:6px}summary{font-weight:6
 </section>
 
 <section data-page="tube" class="page" hidden>
-  <h2>YouTube</h2><p class="sub" id="ytIntro"></p>
+  <button type="button" class="quiet" data-go="study" style="margin-left:-12px">Back to home</button><h2>YouTube uploads</h2><p class="sub" id="ytIntro"></p>
   <form id="ytForm" class="pan form" style="margin-top:20px"><div><label for="ytChan">Your channel link</label><input type="text" id="ytChan" autocomplete="off" spellcheck="false" placeholder="https://studio.youtube.com/channel/UC…"></div><div><label for="ytCid">Google client ID</label><input type="text" id="ytCid" autocomplete="off" spellcheck="false" placeholder="….apps.googleusercontent.com"></div><button class="go" id="ytGo">Connect YouTube</button><p class="fine">This is for the channel owner. If you came to join a friend, use Room instead.</p></form>
   <div id="ytOn" class="pan form" style="margin-top:20px" hidden><p class="conn" id="ytName"></p><label class="tick"><input type="checkbox" id="ytAuto">Upload each of my sessions when I finish</label><label class="tick"><input type="checkbox" id="ytTake">Accept videos that people in my room agree to send, and upload them as Private</label><div class="pair"><div><label for="ytSee">Who can watch my videos</label><select id="ytSee"><option value="private">Private: only you</option><option value="unlisted">Unlisted: anyone with the link</option><option value="public">Public: everyone</option></select></div><div><label for="ytKids">Audience</label><select id="ytKids"><option value="no">Not made for kids</option><option value="yes">Made for kids</option></select></div></div><div><button type="button" class="quiet" id="ytOff" style="margin-left:-12px">Disconnect</button></div></div>
 </section>
 </main>
+<dialog id="panel" aria-labelledby="panelT"><div class="ph"><h2 id="panelT">Options</h2><button type="button" id="optX" aria-label="Close options">&#10005;</button></div>
+  <p class="fine">Everything here is optional. The site works well without changing anything.</p>
+  <h3>Recording</h3>
+  <div><span class="lab">Record as</span><div class="seg" id="mode"></div><p class="hint" id="modeHint"></p></div>
+  <div id="vidOpts"><label for="quality">Video quality</label><select id="quality"><option value="480">480p, about 0.5 GB an hour</option><option value="720">720p, about 1.1 GB an hour</option><option value="1080">1080p, about 2.3 GB an hour</option></select><label class="tick" style="margin-top:6px"><input type="checkbox" id="mic">Record sound</label></div>
+  <div id="lapOpts"><label for="every">Take a picture</label><select id="every"><option value="1">Every second</option><option value="2">Every 2 seconds</option><option value="5">Every 5 seconds</option><option value="10">Every 10 seconds</option></select><label class="tick" style="margin-top:6px"><input type="checkbox" id="stamp">Show study time on the video</label></div>
+  <label class="tick"><input type="checkbox" id="skipBreak">Stop filming during breaks</label>
+  <div><label for="device">Camera</label><select id="device"><option value="">Default camera</option></select></div>
+  <h3>Saving</h3>
+  <label class="tick"><input type="checkbox" id="auto">Save videos to Downloads when I finish</label>
+  <button type="button" id="toTube">YouTube uploads</button>
+  <button type="button" class="go" id="optDone">Done</button>
+</dialog>
 <script>
 {
 const go=p=>{for(const x of document.querySelectorAll('[data-page]'))x.hidden=x.dataset.page!==p;for(const b of document.querySelectorAll('nav [data-go]'))b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0)};
 for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>go(b.dataset.go));
+const pane=document.getElementById('panel');document.getElementById('opt').onclick=()=>pane.showModal();for(const x of ['optX','optDone'])document.getElementById(x).onclick=()=>pane.close();pane.onclick=e=>{if(e.target===pane){const b=pane.getBoundingClientRect();if(e.clientX<b.left)pane.close()}};document.getElementById('toTube').onclick=()=>{pane.close();go('tube')};
 for(const b of document.querySelectorAll('[data-shut]'))b.onclick=()=>{b.previousElementSibling.hidden=true};
 go('study');
 const ring=k=>document.getElementById('ring').setAttribute('stroke-dasharray',Math.max(0,Math.min(1,k))*100+' 100')||(document.getElementById('ring').style.opacity=k>0?1:0);
@@ -222,16 +244,17 @@ const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
 
 function draw(){
   for(const [id,set,cur] of [['mode',MODES,prefs.mode],['plan',PLANS,prefs.plan]]){
-    if(!$(id).children.length)for(const k in set){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=id==='mode'?set[k][0]:k==='open'?'No limit':k.replace('/',' + ');b.onclick=()=>{prefs[id]=k;keep();draw()};$(id).append(b)}
+    if(!$(id).children.length)for(const k in set){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=id==='mode'?set[k][0]:k==='open'?'No limit':k.split('/')[0]+' min';b.onclick=()=>{prefs[id]=k;keep();draw()};$(id).append(b)}
     for(const b of $(id).children){b.setAttribute('aria-pressed',b.dataset.k===cur);b.disabled=!!run||busy}
   }
   const e=+prefs.every;
   $('modeHint').textContent=prefs.mode==='lapse'?'One hour of study becomes about '+Math.round(3600/e/30)+' seconds of video.':prefs.mode==='timer'?MODES.timer[1]:'';$('modeHint').hidden=prefs.mode==='video';
   $('vidOpts').hidden=prefs.mode!=='video';$('lapOpts').hidden=prefs.mode!=='lapse';
   for(const id of ['device','mic','quality','every','stamp','skipBreak'])$(id).disabled=!!run||busy;
-  $('start').hidden=!!run;$('start').disabled=busy;$('finish').hidden=$('pause').hidden=$('live').hidden=$('dot').hidden=!run;$('setup').hidden=!!run||busy;$('now').hidden=!run;$('now').textContent=ses?.subject||'';$('start').hidden=!!run||busy;
-  $('off').hidden=!!stream;$('camOff').hidden=!stream||!!run;tickView();
+  $('start').hidden=!!run;$('start').disabled=busy;$('finish').hidden=$('pause').hidden=$('live').hidden=$('dot').hidden=!run;$('setup').hidden=!!run||busy;$('now').hidden=!run;$('now').textContent=ses?.subject||'';$('start').hidden=!!run||busy;$('opt').hidden=!!run||busy;look();
+  $('camOff').hidden=!stream||!!run;tickView();
 }
+function look(){const s=$('studio');s.classList.toggle('calm',!stream);s.classList.toggle('busy',!!run||busy);const p=PLANS[prefs.plan];$('sum').textContent=(p?p[0]+' min of focus, then a '+p[1]+' min break. ':'Stop whenever you like. ')+(prefs.mode==='timer'?'Timer only, no camera.':(prefs.mode==='lapse'?'Your camera makes a time-lapse':'Your camera films you')+(linked()&&prefs.ytAuto?', then it uploads to '+prefs.ytName+'.':' and the video stays on this device.'));$('camOn').hidden=prefs.mode==='timer';$('toRoom').hidden=!!room;$('start').textContent=prefs.mode==='timer'?'Start timer':'Start studying'}
 function tickView(){
   const p=PLANS[prefs.plan];
   if(!run){$('phase').textContent=busy?'Making your time-lapse':'Ready to focus';if(!busy){$('count').textContent=p?pad(p[0])+':00':'00:00';ring(0)}$('badge').hidden=true;document.title='Study recorder';return}
@@ -315,7 +338,7 @@ async function finish(){
   await putSession(s).catch(()=>{});sound([660,880,990]);
   if(s.status==='frames')await lapse(s);
   if(s.status==='done'&&prefs.auto){await download(s);say('Saved to your Downloads folder.');setTimeout(()=>{if($('msg').textContent==='Saved to your Downloads folder.')say('')},7000)}
-  draw();await list();go(s.kind==='timer'?'progress':'videos');if(s.status==='done'&&takes()){if(room.all)give(s);else offer(s)}if(up&&s.status==='done')upload(s,10);
+  if(!room)stop();draw();await list();go(s.kind==='timer'?'progress':'videos');if(s.status==='done'&&takes()){if(room.all)give(s);else offer(s)}if(up&&s.status==='done')upload(s,10);
 }
 // pictures to video: played through a canvas at 30 a second and recorded
 async function lapse(s){
@@ -367,7 +390,7 @@ async function list(){
 $('subject').value=prefs.subject;
 for(const id of ['skipBreak','mic','stamp','auto']){$(id).checked=prefs[id];$(id).onchange=()=>{prefs[id]=$(id).checked;keep()}}
 for(const id of ['quality','every']){$(id).value=prefs[id];$(id).onchange=()=>{prefs[id]=$(id).value;keep();draw()}}
-$('device').onchange=()=>{prefs.device=$('device').value;keep();camera()};
+$('device').onchange=()=>{prefs.device=$('device').value;keep();if(stream)camera()};
 $('camOn').onclick=()=>camera();$('camOff').onclick=()=>{stop();draw()};$('start').onclick=start;$('finish').onclick=finish;$('pause').onclick=pause;
 addEventListener('beforeunload',e=>{if(run||busy||job||giving){e.preventDefault();e.returnValue=''}});
 
@@ -428,7 +451,7 @@ $('ytForm').onsubmit=async e=>{e.preventDefault();const c=/UC[\w-]{22}/.exec($('
   prefs.ytChan=c;prefs.ytCid=g;tok=null;keep();$('ytGo').disabled=true;ytSay('Finish signing in in the Google window.');
   try{await token();prefs.ytName=await channel();keep();ytSay('')}catch(x){ytSay(x instanceof TypeError?'YouTube could not be reached. Check your internet, then try again.':x.message)}$('ytGo').disabled=false;tube();list()};
 $('ytOff').onclick=()=>{if(job)return ytSay('Wait for the upload to finish, or cancel it first.');try{if(tok)google.accounts.oauth2.revoke(tok.v,()=>{})}catch{}tok=null;prefs.ytName='';keep();tube();list()};
-for(const id of ['ytSee','ytKids'])$(id).onchange=()=>{prefs[id]=$(id).value;keep()};$('ytAuto').onchange=()=>{prefs.ytAuto=$('ytAuto').checked;keep()};$('ytTake').onchange=()=>{prefs.ytTake=$('ytTake').checked;keep();if(room)status()};
+for(const id of ['ytSee','ytKids'])$(id).onchange=()=>{prefs[id]=$(id).value;keep()};$('ytAuto').onchange=()=>{prefs.ytAuto=$('ytAuto').checked;keep();look()};$('ytTake').onchange=()=>{prefs.ytTake=$('ytTake').checked;keep();if(room)status()};
 
 // ---- study rooms: cameras go straight between browsers; a public matchmaking server only introduces them
 const PRE='study-recorder-', MAX=6, OPTS={debug:0};
@@ -449,7 +472,7 @@ const state=m=>({phase:clean(m.phase,12),focus:Math.max(0,Math.min(1e6,+m.focus|
 function wire(id,call){const p=room.people.get(id);if(!p)return call.close();p.call=call;call.on('stream',z=>{p.stream=z;slim(p);setTimeout(()=>slim(p),1500);tiles()})}
 function drop(id){const p=room?.people.get(id);if(!p)return;room.people.delete(id);try{p.call?.close();p.conn?.close()}catch{}if(room.host)cast({t:'left',id});tiles()}
 function leave(why){const r=room;if(!r)return;if(r.host)cast({t:'bye'});room=null;$('give').replaceChildren();list();setTimeout(()=>r.peer?.destroy(),r.host?250:0);$('tiles').replaceChildren();$('asks').replaceChildren();panel();tell(typeof why==='string'?why:'')}
-function panel(){const on=!!room;$('strip').hidden=!room?.ready;$('lobby').hidden=on;$('inside').hidden=!on;if(!on)return;const web=location.protocol.startsWith('http');
+function panel(){const on=!!room;$('strip').hidden=!room?.ready;look();$('lobby').hidden=on;$('inside').hidden=!on;if(!on)return;const web=location.protocol.startsWith('http');
   $('code').textContent=nice(room.code);$('recode').hidden=!room.host;$('copy').textContent=web?'Copy invite link':'Copy room code';
   $('how').textContent=!room.ready?(room.host?'Opening the room…':room.asked?'Waiting for the room owner to let you in…':'Looking for the room…'):room.host?(web?'Send the link only to people you know.':'Send this code and the website file to people you know. They open the file and enter the code.')+' Your code stays the same every time. Keep this page open: the room closes when you leave.':'You are in. People in the room see your camera, first name, subject and study time. The room owner keeps a record of names and study time.'}
 function asks(){$('asks').replaceChildren(...[...room.wait].map(([id,w])=>el('div',{className:'ask'},el('b',{textContent:w.name+' wants to join'}),el('button',{className:'yes',textContent:'Let in',onclick:()=>{room.wait.delete(id);if(room.people.size+1>=MAX){send(w.conn,{t:'full'})}else{const who=[{id:room.peer.id,name:room.name},...[...room.people].map(([i,p])=>({id:i,name:p.name}))];cast({t:'new',id,name:w.name});room.people.set(id,{name:w.name,conn:w.conn});send(w.conn,{t:'in',people:who})}asks();tiles()}}),el('button',{textContent:'No',onclick:()=>{room.wait.delete(id);send(w.conn,{t:'no'});asks()}}))))}
@@ -547,7 +570,7 @@ board();
 $('myName').value=prefs.name;$('make').onclick=()=>{prefs.room||=newCode();enter(true,prefs.room)};$('recode').onclick=()=>{leave();prefs.room=newCode();keep();enter(true,prefs.room)};$('leave').onclick=()=>leave();
 $('joinForm').onsubmit=e=>{e.preventDefault();const c=norm($('codeIn').value);if(c.length!==10){tell('Room codes have 10 letters and numbers, like abcd-efgh-jk.');return}enter(false,c)};
 $('copy').onclick=async()=>{const b=$('copy'),web=location.protocol.startsWith('http'),t=web?location.href.split('#')[0]+'#room='+room.code:nice(room.code),was=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Select the code to copy it'}setTimeout(()=>b.textContent=was,1800)};
-if(/^#room=/.test(location.hash)){$('codeIn').value=nice(norm(location.hash));go('room');tell('You were invited to a room. Type your first name, then press Join.')}
+if(/^#room=/.test(location.hash)){$('codeIn').value=nice(norm(location.hash));go('room');$('openCard').hidden=true;$('lobbyT').textContent='Join your friend’s room';$('joinForm').querySelector('h3').hidden=true;}
 addEventListener('pagehide',()=>{if(room){if(room.host)cast({t:'bye'});room.peer.destroy()}});
 tube();draw();list();if(framed)say(PREVIEW);
 }
