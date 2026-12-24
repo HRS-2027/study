@@ -311,7 +311,7 @@ async function list(){
   $('today').textContent=mins(by[dayKey(Date.now())]||0);
   const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d}),top=Math.max(3600,...days.map(d=>by[dayKey(d)]||0));
   $('week').replaceChildren(...days.map(d=>{const v=by[dayKey(d)]||0,i=el('i');i.style.width=v/top*100+'%';return el('div',{className:'day'},el('span',{textContent:d.toLocaleDateString([],{weekday:'short'})}),el('div',{},i),el('em',{textContent:v?mins(v):'0'}))}));
-  try{const q=await navigator.storage.estimate();$('space').textContent='Recordings use '+size(q.usage)+'. About '+size(q.quota-q.usage)+' is free. Save the videos you want to keep: clearing browser data removes them.'}catch{}
+  try{const q=await navigator.storage.estimate();$('space').textContent='Recordings use '+size(q.usage)+' of this computer\u2019s drive, inside the browser\u2019s own storage. Copies saved to Downloads are separate. Clearing browser data removes the ones kept here.'}catch{}
 }
 
 $('subject').value=prefs.subject;
