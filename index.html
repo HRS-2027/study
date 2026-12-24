@@ -4,147 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Study recorder</title>
+<meta name="description" content="Record your study sessions, study with friends on camera and track your focus time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffe545'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d9134a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--field:light-dark(#ffe545,#1a1723);--ink:light-dark(#18151f,#f7f3ff);--soft:light-dark(#4d4836,#b9b1cb);--card:light-dark(#ffffff,#272233);--page:light-dark(#ffffff,#121019);--line:light-dark(#18151f22,#ffffff26);--rec:light-dark(#d9134a,#ff5c85);--hi:light-dark(#ffe545,#ffe545);--mute:light-dark(#5d5868,#aaa3ba)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big,.count{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.05;margin:0}
-h1{font-size:32px;font-weight:800}h2{font-size:28px;font-weight:700}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin:auto}
-.top{background:var(--field)}
-.head{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
-.head p{margin:0;color:var(--soft)}
-.desk{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:20px;align-items:stretch}
-.view{position:relative;background:#18151f;border-radius:22px;overflow:hidden;aspect-ratio:16/9;color:#fff;align-self:start}
-.view video{width:100%;height:100%;object-fit:cover;display:block}
-.view video.mirror{transform:scaleX(-1)}
-.off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:#18151f}
-.off svg{width:min(210px,38%);height:auto}
-.off p{margin:0;max-width:34ch;color:#d9d3e6}
-.badge{position:absolute;left:16px;top:16px;display:flex;gap:9px;align-items:center;background:#18151fdd;color:#fff;border-radius:99px;padding:7px 15px;font-weight:600}
-.badge i{width:11px;height:11px;border-radius:50%;background:#ff3d6e}
-.badge.hold i{background:#ffe545}
-#camOff{position:absolute;right:14px;top:14px;background:#18151fdd;color:#fff;border-color:#ffffff55}
-.panel{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
-.count{font-size:clamp(60px,7.4vw,92px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.phase{font-weight:600;font-size:18px}
-.meter{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.meter div{height:100%;width:0;background:var(--rec)}
-label,.lab{font-weight:600;display:block;margin-bottom:6px}
-input[type=text],select{width:100%;font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--page);color:var(--ink);padding:0 13px}
-button{font:inherit;font-weight:600;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 17px;cursor:pointer}
-button:hover{border-color:var(--ink)}
-button:disabled,select:disabled,input:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
-.go{background:var(--rec);border-color:var(--rec);color:light-dark(#fff,#18151f);font-size:19px;min-height:58px;flex:1}
-.go:hover{border-color:var(--ink)}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{flex:1 1 auto;padding:0 12px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.opts{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;color:var(--ink)}
-.opts .seg button{border-color:light-dark(#18151f55,#ffffff40)}
-.hint{margin:7px 0 0;color:var(--soft);font-size:15px}
-.tick{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;margin:0;cursor:pointer}.tick input{width:20px;height:20px;accent-color:var(--rec);flex:none}
-.msg{margin:0 0 16px;background:var(--ink);color:var(--page);border-radius:12px;padding:12px 16px}
-.past{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:20px 44px}
-.item{border-top:1.5px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
-.item b{font-size:18px;overflow-wrap:anywhere}.item span{color:var(--mute);display:block}
-.item video{grid-column:1/-1;width:100%;border-radius:14px;background:#000;max-height:60vh}
-.list{margin-top:14px}
-.tube{background:light-dark(#ffe3ea,#2c1420)}.tube p{margin:6px 0 0;max-width:68ch}.tube .msg{max-width:none}
-.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:16px}.tube .go{min-height:46px;font-size:16px}
-.send{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}.send b{grid-column:1/-1;overflow-wrap:anywhere}
-a{color:inherit;font-weight:600}
-.room{background:light-dark(#18151f,#0b0911);color:#f7f3ff}
-.room h2{margin-bottom:6px}.room p{margin:0;color:#c9c1dc;max-width:66ch}
-.join{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px;align-items:end}
-.room label{color:#f7f3ff}.room input[type=text]{background:#2b2638;color:#fff;border-color:#ffffff30}
-.room button{color:#fff;border-color:#ffffff50}.room button:hover{border-color:#fff}.room .yes{background:#ffe545;color:#18151f;border-color:#ffe545}
-.code{font:700 34px/1.1 Gabarito,Figtree,sans-serif;color:#ffe545;overflow-wrap:anywhere}
-.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
-.ask{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#ffe545;color:#18151f;border-radius:14px;padding:10px 14px;margin-top:14px}
-.ask b{flex:1 1 180px;overflow-wrap:anywhere}.room .ask button{color:#18151f;border-color:#18151f66}.room .ask .yes{background:#18151f;color:#fff}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
-.tile{position:relative;aspect-ratio:16/9;background:#2b2638;border-radius:16px;overflow:hidden}
-.tile video{width:100%;height:100%;object-fit:cover;display:block}.tile video.mirror{transform:scaleX(-1)}
-.tile .no{position:absolute;inset:0 0 30px;display:grid;place-content:center;color:#c9c1dc;background:#2b2638}
-.tile .who{position:absolute;left:0;right:0;bottom:0;background:#18151fd9;padding:7px 12px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
-.tile .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile .who span+span{flex:none;color:#ffe545;font-variant-numeric:tabular-nums}
-.tile button{position:absolute;right:8px;top:8px;min-height:44px;background:#18151fd9}
-.empty{border-top:1.5px solid var(--line);padding:20px 0;color:var(--mute);margin:14px 0 0}
-.today{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0 2px}
-.day{display:grid;grid-template-columns:44px minmax(0,1fr) 68px;gap:10px;align-items:center;padding:5px 0}
-.day div{height:18px;border-radius:5px;background:var(--line);overflow:hidden}.day div i{display:block;height:100%;background:var(--rec)}
-.day em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.fine{color:var(--mute);font-size:15px}
-@media(max-width:600px){.off svg{display:none}}
-@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}.join{grid-template-columns:minmax(0,1fr)}.desk,.past{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:minmax(0,1fr)}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14121a);--bar:light-dark(#ffe545,#14121a);--pan:light-dark(#f3f0f8,#211d2c);--in:light-dark(#fff,#15121c);--ink:light-dark(#18151f,#f7f3ff);--mute:light-dark(#5b5568,#b3abc4);--line:light-dark(#18151f1f,#ffffff24);--rec:light-dark(#d9134a,#ff5c85);--onrec:light-dark(#fff,#18151f);--yel:#ffe545;--r:20px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:34px;font-weight:800;letter-spacing:-.01em}h3{font-size:22px;font-weight:700}
+p{margin:0}.sub{color:var(--mute);margin-top:6px;max-width:62ch}a{color:inherit;font-weight:600}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* bar */
+header{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line);padding:0 max(24px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:24px;height:68px}
+h1{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}h1 i{width:26px;height:26px;border-radius:8px;background:light-dark(#18151f,#ffe545);display:grid;place-items:center}h1 i::after{content:"";width:11px;height:11px;border-radius:50%;background:light-dark(#ff4774,#d9134a)}
+nav{display:flex;gap:4px;margin-left:auto}
+nav button{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:0 15px;min-height:44px;color:inherit}
+nav button:hover{background:light-dark(#18151f14,#ffffff14)}
+nav button[aria-current=page]{background:light-dark(#18151f,#ffe545);color:light-dark(#fff,#18151f)}
+nav em{font-style:normal;width:9px;height:9px;border-radius:50%;background:#ff3d6e}
+/* shared */
+button{font:inherit;font-weight:600;min-height:46px;border-radius:13px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{border-color:var(--ink)}button:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}
+.go,.yes{background:var(--rec);border-color:transparent;color:var(--onrec)}.go:hover,.yes:hover{filter:brightness(1.08);border-color:transparent}
+.big{width:100%;min-height:60px;font-size:19px;border-radius:16px}
+.quiet{border-color:transparent;color:var(--mute);padding:0 12px}.quiet:hover{color:var(--rec);border-color:transparent}
+:focus-visible{outline:3px solid light-dark(#18151f,#ffe545);outline-offset:2px}
+label,.lab{display:block;font-weight:600;margin-bottom:7px}
+input[type=text],select{width:100%;font:inherit;font-size:16px;min-height:50px;border-radius:13px;border:1.5px solid var(--line);background:var(--in);color:var(--ink);padding:0 14px}
+.tick{display:flex;gap:11px;align-items:center;font-weight:500;min-height:46px;margin:0;cursor:pointer}.tick input{width:21px;height:21px;accent-color:var(--rec);flex:none}
+.pan{background:var(--pan);border-radius:var(--r);padding:24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint,.fine{color:var(--mute);font-size:15px}.hint{margin-top:8px}
+main{padding:12px max(24px,env(safe-area-inset-right,0px)) 48px max(24px,env(safe-area-inset-left,0px));max-width:1440px;margin:auto}
+.page{max-width:1080px;margin:16px auto 0}
+/* notices */
+#notes{display:grid;gap:10px;max-width:1440px;margin:auto;padding:14px 24px 0}#notes>div:empty{display:none}
+.note{display:flex;gap:12px;align-items:center;background:light-dark(#18151f,#352f47);color:#fff;border-radius:14px;padding:6px 6px 6px 18px}.note:has(p[hidden]){display:none}.note p{flex:1;padding:6px 0}.note button{color:#fff;border-color:transparent;min-width:46px;padding:0}
+.ask,.send{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--yel);color:#18151f;border-radius:16px;padding:16px 18px}
+.ask+.ask{margin-top:10px}.ask b,.send b{flex:1 1 220px;font-size:18px;overflow-wrap:anywhere}.ask p,.ask .tick,.ask .meter{flex:1 1 100%}.ask p{max-width:80ch}
+.ask button,.send button{color:#18151f;border-color:#18151f55}.ask .yes,.send .yes{background:#18151f;color:#fff}.send .meter{flex:1 1 100%;order:3}
+.meter{height:10px;border-radius:9px;background:#18151f26;overflow:hidden}.meter div{height:100%;width:0;background:#d9134a}
+/* study */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.stage{position:relative;border-radius:24px;overflow:hidden;background:#1c1826;aspect-ratio:16/9;max-height:calc(100dvh - 140px);width:100%;color:#fff}
+.stage video{width:100%;height:100%;object-fit:cover;display:block}.mirror{transform:scaleX(-1)}
+.off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;background:linear-gradient(#2a2338 0 74%,#3a3050 74%)}
+.off svg{width:min(330px,52%);height:auto;margin-bottom:-6px}.off p{max-width:32ch;font-size:18px;color:#e6dff3}
+.off button{background:var(--yel);color:#18151f;border-color:transparent;min-height:52px;padding:0 24px}
+.badge{position:absolute;left:18px;top:18px;display:flex;gap:10px;align-items:center;background:#18151fd9;border-radius:99px;padding:9px 18px;font-weight:600;font-variant-numeric:tabular-nums}.badge i{width:12px;height:12px;border-radius:50%;background:#ff3d6e}.badge.hold i{background:var(--yel)}
+#camOff{position:absolute;right:16px;top:16px;background:#18151fd9;color:#fff;border-color:transparent}
+.side{display:flex;flex-direction:column;gap:14px;padding:20px 22px}
+.dial{position:relative;width:164px;margin:0 auto;aspect-ratio:1;display:grid;place-content:center;text-align:center}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.dial circle{fill:none;stroke:var(--line);stroke-width:9}.dial circle+circle{stroke:var(--rec);stroke-linecap:round}
+.side:has(#live:not([hidden])) .dial{width:min(256px,74%);margin-block:10px}.side:has(#live:not([hidden])) .num{font-size:66px}.stats .num,.num{white-space:nowrap}
+.num{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}#phase{color:var(--mute);font-weight:600;font-size:15px}
+#now{text-align:center;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+#setup{display:grid;gap:13px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--in);border-radius:15px;padding:4px;border:1.5px solid var(--line)}
+.seg button{border:0;padding:0 6px;border-radius:11px;font-size:15px}.seg button[aria-pressed=true]{background:var(--yel);color:#18151f}
+details{border-top:1.5px solid var(--line);padding-top:6px}summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}details[open] summary::after{transform:rotate(-135deg)}
+.more{display:grid;gap:12px;padding-top:6px}
+.live{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.strip{margin-top:16px}.strip .fine{margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{position:relative;aspect-ratio:16/9;background:#2a2338;border-radius:16px;overflow:hidden;color:#fff}.tile[data-id=me]{display:none}
+.tile video{width:100%;height:100%;object-fit:cover;display:block}.tile .no{position:absolute;inset:0 0 34px;display:grid;place-content:center;color:#cfc6e2}
+.tile .who{position:absolute;inset:auto 0 0;background:#18151fd9;padding:6px 12px;font-size:15px;display:flex;justify-content:space-between;gap:10px}.tile .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile .who span+span{flex:none;color:var(--yel);font-variant-numeric:tabular-nums}
+.tile button{position:absolute;right:8px;top:8px;min-height:44px;background:#18151fd9;color:#fff;border:0}
+/* room */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.two .pan{display:flex;flex-direction:column;gap:14px;align-items:stretch}.two .pan>button,.two form button{margin-top:auto}
+.code{font:800 clamp(38px,6vw,64px)/1.1 Gabarito,Figtree,sans-serif;overflow-wrap:anywhere;letter-spacing:.01em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}.steps b{display:block;font-size:18px}.steps p{color:var(--mute)}
+/* videos */
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:end;margin-bottom:20px}
+.list{display:grid;gap:12px}
+.item{background:var(--pan);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:184px minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+.thumb{aspect-ratio:16/9;border-radius:12px;background:#2a2338 center/cover;border:0;padding:0;width:100%;color:#fff;min-height:0}.thumb svg{width:44px;height:44px;padding:11px;border-radius:50%;background:#18151fcc;fill:#fff;stroke:none}
+.thumb.none svg{background:none;fill:none;stroke:#cfc6e2;stroke-width:1.6}.thumb:disabled{opacity:1}
+.item b{font-size:19px;overflow-wrap:anywhere;display:block}.item span{color:var(--mute)}.item>video{grid-column:1/-1;width:100%;border-radius:14px;background:#000;max-height:64vh}
+.empty{background:var(--pan);border-radius:var(--r);padding:48px 24px;text-align:center;display:grid;justify-items:center;gap:14px}.empty p{color:var(--mute);max-width:44ch}
+/* progress */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stats .num{font-size:44px;margin-top:4px;letter-spacing:-.01em}.stats .hot{background:var(--yel);color:#18151f}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;height:250px;margin-top:18px}.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:14px}.week i{width:100%;max-width:64px;min-height:4px;border-radius:10px;background:light-dark(#cfc6e2,#4a4262)}.week .on i{background:var(--rec)}.week em{font-style:normal;color:var(--mute);white-space:nowrap}
+.log{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:12px;padding:12px 0;border-top:1.5px solid var(--line)}.log:first-child{border:0;color:var(--mute)}.log *{overflow-wrap:anywhere}.log span+span{text-align:right;font-variant-numeric:tabular-nums}
+/* youtube */
+.form{display:grid;gap:18px;max-width:640px}.conn{display:flex;align-items:center;gap:14px;font:700 22px/1.2 Gabarito,Figtree,sans-serif}.conn::before{content:"";width:14px;height:14px;border-radius:50%;background:#18a058;flex:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(min-width:1021px){.studio:has(.tile:not([data-id=me])) .stage{max-height:max(300px,calc(100dvh - 320px))}}
+@media(max-width:1020px){.studio{grid-template-columns:minmax(0,1fr)}.stage{max-height:none}.side{max-width:none}nav button span{font-size:15px}}
+@media(max-width:760px){
+ header{height:58px;padding:0 16px}main{padding:12px 16px calc(104px + env(safe-area-inset-bottom,0px))}#notes{padding:12px 16px 0}h2{font-size:28px}
+ nav{position:fixed;inset:auto 0 0;margin:0;background:light-dark(#fff,#1b1824);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;gap:2px;color:var(--ink);z-index:6}
+ nav button{flex:1;flex-direction:column;gap:2px;padding:5px 2px;min-height:54px;position:relative}nav button span{font-size:13px}nav em{position:absolute;top:6px;right:calc(50% - 18px)}
+ .off svg{display:none}.off p{font-size:16px}.pan{padding:18px}.two,.steps,.pair{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.stats .hot{grid-column:1/-1}
+ .item{grid-template-columns:112px minmax(0,1fr)}.item .row{grid-column:1/-1}.tiles{grid-template-columns:1fr 1fr}.stats .num{font-size:27px;white-space:normal}.stats .hot .num{font-size:44px}.week{gap:5px;height:200px}.week em{font-size:13px}
+}
 </style>
 </head>
 <body>
-<section class="band top"><div class="in">
-  <div class="head"><h1>Study recorder</h1><p>Recordings stay on this device. Others see your camera only inside a room.</p></div>
-  <p class="msg" id="msg" role="status" hidden></p>
-  <div class="desk">
-    <div class="view">
+<header><h1><i></i>Study recorder</h1>
+<nav aria-label="Main">
+  <button data-go="study"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3v8l-6-3"/></svg><span>Study</span><em id="dot" hidden></em></button>
+  <button data-go="room"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2 .8 3 2.7 3 5.5"/></svg><span>Room</span></button>
+  <button data-go="videos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Videos</span></button>
+  <button data-go="progress"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Progress</span></button>
+  <button data-go="tube"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 17v3h16v-3"/></svg><span>YouTube</span></button>
+</nav></header>
+<div id="notes">
+  <div class="note"><p id="msg" role="status" hidden></p><button aria-label="Close" data-shut>&#10005;</button></div>
+  <div class="note"><p id="roomMsg" role="status" hidden></p><button aria-label="Close" data-shut>&#10005;</button></div>
+  <div class="note"><p id="ytMsg" role="status" hidden></p><button aria-label="Close" data-shut>&#10005;</button></div>
+  <div id="asks"></div><div id="give"></div>
+  <div class="send" id="job" hidden><b id="jobText"></b><button type="button" id="jobStop">Cancel upload</button><div class="meter"><div id="jobBar"></div></div></div>
+  <div class="send" id="queue" hidden><b id="queueText"></b><button type="button" class="yes" id="queueGo">Upload now</button></div>
+</div>
+<main>
+<section data-page="study"><div class="studio">
+  <div>
+    <div class="stage">
       <video id="cam" autoplay muted playsinline class="mirror"></video>
       <div class="off" id="off">
-        <svg viewBox="0 0 210 130" aria-hidden="true"><path d="M8 116h194v8H8z" fill="#ffe545"/><path d="M96 96l46-6 46 6v20l-46-6-46 6z" fill="#fff"/><path d="M142 90v20l46 6V96z" fill="#cfc6e2"/><path d="M28 110h44l-4 6H32z" fill="#8b80a8"/><path d="M50 110V52l30-26" fill="none" stroke="#8b80a8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 12l34 28-34 10-14-16z" fill="#ff3d6e"/><path d="M72 50l34-10 34 48H86z" fill="#ffe545" opacity=".3"/></svg>
-        <p id="offText">Turn on your camera to check your desk is in the frame.</p>
-        <button id="camOn" style="background:#ffe545;color:#18151f;border-color:#ffe545">Turn on camera</button>
+        <svg viewBox="0 0 330 180" aria-hidden="true"><path d="M112 52l-62 112h176z" fill="#ffe545" opacity=".2"/><ellipse cx="58" cy="164" rx="34" ry="7" fill="#18151f"/><path d="M58 160V84l46-40" fill="none" stroke="#a99cc6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="84" r="7" fill="#cfc6e2"/><path d="M92 28l46 30-30 26q-26-22-16-56z" fill="#ff4774"/><path d="M92 28l46 30-8 7-42-22z" fill="#ff86a4"/><path d="M118 160q34-16 62-2 28-14 62 2v-26q-34-14-62 1-28-15-62-1z" fill="#fff"/><path d="M180 135v23q28-14 62 2v-26q-34-14-62 1z" fill="#ded6ee"/><path d="M130 142q22-7 40 0M130 150q22-7 40 0M192 142q22-7 40 0M192 150q22-7 40 0" stroke="#a99cc6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M262 118h38v34q0 12-12 12h-14q-12 0-12-12z" fill="#ffe545"/><path d="M300 126q16 0 16 12t-16 12" fill="none" stroke="#ffe545" stroke-width="6"/><path d="M262 118h14v46h-2q-12 0-12-12z" fill="#fff3a0"/></svg>
+        <p id="offText">Check that you and your desk are in the frame.</p>
+        <button id="camOn">Turn on camera</button>
       </div>
       <button id="camOff" hidden>Turn off camera</button>
       <div class="badge" id="badge" hidden><i></i><span id="badgeText"></span></div>
     </div>
-    <div class="panel">
-      <div><div class="phase" id="phase">Ready to focus</div><div class="count" id="count">25:00</div></div>
-      <div class="meter"><div id="bar"></div></div>
+    <div class="strip" id="strip" hidden><p class="fine" id="stripText"></p><div class="tiles" id="tiles"></div></div>
+  </div>
+  <aside class="pan side">
+    <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="0 100"/></svg><div class="num" id="count">25:00</div><div id="phase">Ready to focus</div></div>
+    <p id="now" hidden></p>
+    <div id="setup">
       <div><label for="subject">What are you studying?</label><input type="text" id="subject" maxlength="80" placeholder="Physics, chapter 4" autocomplete="off"></div>
-      <div class="row" style="margin-top:auto"><button class="go" id="start">Start studying</button><button class="go" id="finish" hidden>Finish and save</button><button id="pause" hidden>Pause</button></div>
+      <div><span class="lab">Record as</span><div class="seg" id="mode"></div><p class="hint" id="modeHint"></p></div>
+      <div><span class="lab">Focus and break</span><div class="seg" id="plan"></div></div>
+      <details><summary>Camera and sound</summary><div class="more">
+        <div><label for="device">Camera</label><select id="device"><option value="">Default camera</option></select></div>
+        <div id="vidOpts"><label for="quality">Quality</label><select id="quality"><option value="480">480p, about 0.5 GB an hour</option><option value="720">720p, about 1.1 GB an hour</option><option value="1080">1080p, about 2.3 GB an hour</option></select><label class="tick" style="margin-top:6px"><input type="checkbox" id="mic">Record sound</label></div>
+        <div id="lapOpts"><label for="every">Take a picture</label><select id="every"><option value="1">Every second</option><option value="2">Every 2 seconds</option><option value="5">Every 5 seconds</option><option value="10">Every 10 seconds</option></select><label class="tick" style="margin-top:6px"><input type="checkbox" id="stamp">Show study time on the video</label></div>
+        <label class="tick"><input type="checkbox" id="skipBreak">Stop filming during breaks</label>
+        <label class="tick"><input type="checkbox" id="auto">Save videos to Downloads when I finish</label>
+      </div></details>
     </div>
-  </div>
-  <div class="opts">
-    <div><span class="lab">Record as</span><div class="seg" id="mode"></div><p class="hint" id="modeHint"></p></div>
-    <div><span class="lab">Focus and break</span><div class="seg" id="plan"></div><label class="tick"><input type="checkbox" id="skipBreak">Stop filming during breaks</label></div>
-    <div><label for="device">Camera</label><select id="device"><option value="">Default camera</option></select>
-      <div id="vidOpts"><label class="tick"><input type="checkbox" id="mic">Record sound from the microphone</label><label for="quality">Quality</label><select id="quality"><option value="480">480p, about 0.5 GB an hour</option><option value="720">720p, about 1.1 GB an hour</option><option value="1080">1080p, about 2.3 GB an hour</option></select></div>
-      <div id="lapOpts"><label for="every" style="margin-top:12px">Take a picture</label><select id="every"><option value="1">Every second</option><option value="2">Every 2 seconds</option><option value="5">Every 5 seconds</option><option value="10">Every 10 seconds</option></select><label class="tick"><input type="checkbox" id="stamp">Show study time on the video</label></div>
-    </div>
-  </div>
+    <button class="go big" id="start">Start studying</button>
+    <div class="live" id="live" hidden><button class="big" id="pause" hidden>Pause</button><button class="go big" id="finish" hidden>Finish and save</button></div>
+  </aside>
 </div></section>
-<section class="band room"><div class="in">
-  <h2>Study with others</h2>
-  <p>Up to 6 people can study together on camera. Rooms are silent, and nobody gets in until the person who made the room lets them in. Your recording only ever films you.</p>
-  <p class="msg" id="roomMsg" role="status" style="background:#ffe545;color:#18151f;margin:16px 0 0;max-width:none" hidden></p>
-  <div class="join" id="lobby">
-    <div><label for="myName">Your first name</label><input type="text" id="myName" maxlength="24" autocomplete="off" placeholder="Asha"></div>
-    <button class="yes" id="make" type="button">Create a room</button>
-    <form id="joinForm" class="row" style="align-items:end"><div style="flex:1 1 150px"><label for="codeIn">Room code from a friend</label><input type="text" id="codeIn" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="abcd-efgh-jk"></div><button id="join">Join</button></form>
-  </div>
-  <div id="inside" hidden>
-    <div class="bar"><div><span id="codeLab">Room code</span><div class="code" id="code"></div></div><button type="button" id="copy">Copy invite</button><button type="button" id="leave">Leave room</button></div>
-    <p id="how" style="margin-top:12px"></p>
-    <div id="asks"></div><div class="tiles" id="tiles"></div>
-  </div>
-</div></section>
-<section class="band"><div class="in past">
-  <div><h2>Your sessions</h2><p class="fine" style="margin:8px 0 0">Recordings are kept inside this browser on this computer. Save video puts a copy in your Downloads folder.</p><label class="tick"><input type="checkbox" id="auto">Save every video to Downloads when I finish</label><div class="list" id="list"></div><p class="empty" id="empty">Finished sessions appear here, ready to watch or save.</p></div>
-  <div><h2>Studied today</h2><div class="today big" id="today">0 min</div><div id="week"></div><p class="fine" id="space"></p></div>
-</div></section>
-<section class="band tube"><div class="in">
-  <h2>YouTube uploads</h2>
-  <p id="ytIntro">When you finish a session, the video goes straight to your channel.</p>
-  <p class="msg" id="ytMsg" role="status" style="margin:16px 0 0" hidden></p>
-  <div class="send" id="job" hidden><b id="jobText"></b><div class="meter"><div id="jobBar"></div></div><button type="button" id="jobStop">Cancel upload</button></div>
-  <form id="ytForm" class="three"><div><label for="ytChan">Your channel link or ID</label><input type="text" id="ytChan" autocomplete="off" spellcheck="false" placeholder="https://studio.youtube.com/channel/UC…"></div><div><label for="ytCid">Google client ID</label><input type="text" id="ytCid" autocomplete="off" spellcheck="false" placeholder="….apps.googleusercontent.com"></div><button class="go" id="ytGo">Connect YouTube</button></form>
-  <div id="ytOn" hidden><p class="phase" id="ytName" style="margin:14px 0"></p><div class="three"><div><label for="ytSee">Who can watch</label><select id="ytSee"><option value="private">Private: only you</option><option value="unlisted">Unlisted: anyone with the link</option><option value="public">Public: everyone</option></select></div><div><label for="ytKids">Audience</label><select id="ytKids"><option value="no">Not made for kids</option><option value="yes">Made for kids</option></select></div><button type="button" id="ytOff">Disconnect</button></div><label class="tick" style="margin-top:8px"><input type="checkbox" id="ytAuto">Upload every session when I finish</label></div>
-</div></section>
+
+<section data-page="room" class="page room" hidden>
+  <div id="lobby"><h2>Study with friends</h2><p class="sub">Up to 6 people on camera, with no sound. Nobody gets in until the room owner says yes.</p>
+    <div class="pan" style="margin-top:20px"><label for="myName">Your first name</label><input type="text" id="myName" maxlength="24" autocomplete="off" placeholder="Asha" style="max-width:420px"></div>
+    <div class="two"><div class="pan"><h3>Open your room</h3><p class="fine">You get one code that stays the same, so friends can come back every day.</p><button class="go" id="make" type="button">Create a room</button></div>
+    <form class="pan" id="joinForm"><h3>Join a friend</h3><div><label for="codeIn">Room code</label><input type="text" id="codeIn" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="abcd-efgh-jk"></div><button id="join">Join</button></form></div>
+    <p class="fine" style="margin-top:16px">Your recording only ever films you. It goes to the room owner only if you agree each time.</p></div>
+  <div id="inside" hidden><h2>Your study room</h2><div class="pan" style="margin-top:20px"><span class="fine" id="codeLab">Room code</span><div class="code" id="code"></div><div class="row" style="margin-top:18px"><button type="button" class="go" id="copy">Copy invite</button><button type="button" data-go="study">Go to camera</button><button type="button" id="recode">Get a new code</button><button type="button" class="quiet" id="leave">Leave room</button></div></div><p class="sub" id="how" style="margin-top:16px"></p></div>
+</section>
+
+<section data-page="videos" class="page" hidden>
+  <div class="top"><div><h2>Your videos</h2><p class="sub">Kept in this browser on this computer. Save video puts a copy in Downloads.</p></div><p class="fine" id="space" style="max-width:36ch"></p></div>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty"><h3>No videos yet</h3><p>Finish a session and it will appear here, ready to watch, save or upload.</p><button class="go" data-go="study">Start studying</button></div>
+</section>
+
+<section data-page="progress" class="page" hidden>
+  <div class="top"><h2>Your progress</h2></div>
+  <div class="stats"><div class="pan hot"><span>Studied today</span><div class="num" id="today">0 min</div></div><div class="pan"><span>Last 7 days</span><div class="num" id="total">0 min</div></div><div class="pan"><span>Days in a row</span><div class="num" id="streak">0</div></div></div>
+  <div class="pan" style="margin-top:16px"><h3>This week</h3><div class="week" id="week"></div></div>
+  <div class="pan" id="log" style="margin-top:16px" hidden><h3>Group study time</h3><p class="fine">From the rooms you own. Only you can see this.</p><div id="logRows" style="margin-top:8px"></div><button type="button" class="quiet" id="logClear" style="margin-left:-12px">Clear group record</button></div>
+</section>
+
+<section data-page="tube" class="page" hidden>
+  <h2>YouTube</h2><p class="sub" id="ytIntro"></p>
+  <form id="ytForm" class="pan form" style="margin-top:20px"><div><label for="ytChan">Your channel link</label><input type="text" id="ytChan" autocomplete="off" spellcheck="false" placeholder="https://studio.youtube.com/channel/UC…"></div><div><label for="ytCid">Google client ID</label><input type="text" id="ytCid" autocomplete="off" spellcheck="false" placeholder="….apps.googleusercontent.com"></div><button class="go" id="ytGo">Connect YouTube</button><p class="fine">This is for the channel owner. If you came to join a friend, use Room instead.</p></form>
+  <div id="ytOn" class="pan form" style="margin-top:20px" hidden><p class="conn" id="ytName"></p><label class="tick"><input type="checkbox" id="ytAuto">Upload each of my sessions when I finish</label><label class="tick"><input type="checkbox" id="ytTake">Accept videos that people in my room agree to send, and upload them as Private</label><div class="pair"><div><label for="ytSee">Who can watch my videos</label><select id="ytSee"><option value="private">Private: only you</option><option value="unlisted">Unlisted: anyone with the link</option><option value="public">Public: everyone</option></select></div><div><label for="ytKids">Audience</label><select id="ytKids"><option value="no">Not made for kids</option><option value="yes">Made for kids</option></select></div></div><div><button type="button" class="quiet" id="ytOff" style="margin-left:-12px">Disconnect</button></div></div>
+</section>
+</main>
 <script>
 {
+const go=p=>{for(const x of document.querySelectorAll('[data-page]'))x.hidden=x.dataset.page!==p;for(const b of document.querySelectorAll('nav [data-go]'))b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0)};
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>go(b.dataset.go));
+for(const b of document.querySelectorAll('[data-shut]'))b.onclick=()=>{b.previousElementSibling.hidden=true};
+go('study');
+const ring=k=>document.getElementById('ring').setAttribute('stroke-dasharray',Math.max(0,Math.min(1,k))*100+' 100')||(document.getElementById('ring').style.opacity=k>0?1:0);
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 const clock=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600);return (h?h+':'+pad(Math.floor(s%3600/60)):Math.floor(s/60).toString().padStart(2,'0'))+':'+pad(s%60)};
 const mins=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60?m%60+' min':'')};
@@ -152,7 +198,7 @@ const size=b=>b>1e9?(b/1e9).toFixed(1)+' GB':b>1e6?Math.round(b/1e6)+' MB':Math.
 const dayKey=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 
 // remembered choices
-let prefs={mode:'video',plan:'25/5',skipBreak:true,mic:false,quality:'720',every:'2',stamp:true,device:'',subject:'',auto:true,name:'',ytCid:'',ytChan:'',ytName:'',ytSee:'private',ytKids:'no',ytAuto:true};
+let prefs={mode:'video',plan:'25/5',skipBreak:true,mic:false,quality:'720',every:'2',stamp:true,device:'',subject:'',auto:true,name:'',ytCid:'',ytChan:'',ytName:'',ytSee:'private',ytKids:'no',ytAuto:true,ytTake:true,room:''};
 try{prefs={...prefs,...JSON.parse(localStorage.getItem('study-recorder')||'{}')}}catch{}
 const keep=()=>{try{localStorage.setItem('study-recorder',JSON.stringify(prefs))}catch{}};
 const MODES={video:['Video','Everything is filmed at normal speed.'],lapse:['Time-lapse',''],timer:['Timer only','No filming. Your study time is still counted.']};
@@ -168,7 +214,7 @@ const pieces=sid=>tx('chunks','readonly',o=>o.getAll(range(sid))), dropPieces=si
 // a clock that keeps going when the tab is in the background
 const ticker={onmessage(){}};let slow=0;const plain=()=>{slow||=setInterval(()=>ticker.onmessage(),250)};
 try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'],{type:'text/javascript'})));w.onmessage=()=>ticker.onmessage();w.onerror=plain}catch{plain()}
-const framed=window.top!==window.self, PREVIEW='This is only a preview, and previews cannot use your camera. Download the file, find study-recorder.html in your Downloads folder, and double-click it to open it in Chrome or Edge.';
+const framed=window.top!==window.self, PREVIEW='This is only a preview, and previews cannot use your camera. Download the file, find it in your Downloads folder, and double-click it to open it in Chrome or Edge.';
 
 let stream=null,rec=null,ses=null,chain=Promise.resolve(),n=0,wake=null,busy=false,failed=false;
 let run=null; // {phase,left,focus,paused,last,shot}
@@ -176,22 +222,22 @@ const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
 
 function draw(){
   for(const [id,set,cur] of [['mode',MODES,prefs.mode],['plan',PLANS,prefs.plan]]){
-    if(!$(id).children.length)for(const k in set){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=id==='mode'?set[k][0]:k==='open'?'Stopwatch':k.replace('/',' + ')+' min';b.onclick=()=>{prefs[id]=k;keep();draw()};$(id).append(b)}
+    if(!$(id).children.length)for(const k in set){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=id==='mode'?set[k][0]:k==='open'?'No limit':k.replace('/',' + ');b.onclick=()=>{prefs[id]=k;keep();draw()};$(id).append(b)}
     for(const b of $(id).children){b.setAttribute('aria-pressed',b.dataset.k===cur);b.disabled=!!run||busy}
   }
   const e=+prefs.every;
-  $('modeHint').textContent=prefs.mode==='lapse'?'One hour of study becomes about '+Math.round(3600/e/30)+' seconds of video.':MODES[prefs.mode][1];
+  $('modeHint').textContent=prefs.mode==='lapse'?'One hour of study becomes about '+Math.round(3600/e/30)+' seconds of video.':prefs.mode==='timer'?MODES.timer[1]:'';$('modeHint').hidden=prefs.mode==='video';
   $('vidOpts').hidden=prefs.mode!=='video';$('lapOpts').hidden=prefs.mode!=='lapse';
   for(const id of ['device','mic','quality','every','stamp','skipBreak'])$(id).disabled=!!run||busy;
-  $('start').hidden=!!run;$('start').disabled=busy;$('finish').hidden=$('pause').hidden=!run;
+  $('start').hidden=!!run;$('start').disabled=busy;$('finish').hidden=$('pause').hidden=$('live').hidden=$('dot').hidden=!run;$('setup').hidden=!!run||busy;$('now').hidden=!run;$('now').textContent=ses?.subject||'';$('start').hidden=!!run||busy;
   $('off').hidden=!!stream;$('camOff').hidden=!stream||!!run;tickView();
 }
 function tickView(){
   const p=PLANS[prefs.plan];
-  if(!run){$('phase').textContent=busy?'Making your time-lapse':'Ready to focus';if(!busy){$('count').textContent=p?pad(p[0])+':00':'00:00';$('bar').style.width='0'}$('badge').hidden=true;document.title='Study recorder';return}
+  if(!run){$('phase').textContent=busy?'Making your time-lapse':'Ready to focus';if(!busy){$('count').textContent=p?pad(p[0])+':00':'00:00';ring(0)}$('badge').hidden=true;document.title='Study recorder';return}
   const total=p?p[run.phase==='focus'?0:1]*60:0;
   $('phase').textContent=run.paused?'Paused':run.phase==='focus'?'Focus':'Break';
-  $('count').textContent=clock(p?run.left:run.focus);$('bar').style.width=p?(1-run.left/total)*100+'%':'100%';
+  $('count').textContent=clock(p?run.left:run.focus);ring(p?1-run.left/total:1);
   $('pause').textContent=run.paused?'Resume':'Pause';
   const filming=prefs.mode!=='timer',hold=run.paused||(run.phase==='break'&&prefs.skipBreak);
   $('badge').hidden=!filming;$('badge').classList.toggle('hold',hold);$('badgeText').textContent=hold?'Not filming':(prefs.mode==='lapse'?'Time-lapse ':'Recording ')+clock(run.focus);
@@ -256,8 +302,10 @@ ticker.onmessage=()=>{
   if(p){run.left-=dt;if(run.left<=0){const toBreak=run.phase==='focus';run.phase=toBreak?'break':'focus';run.left=p[toBreak?1:0]*60;sound(toBreak?[660,880]:[880,660,880]);if(prefs.skipBreak)hold(toBreak)}}
   if(ses.kind==='lapse'&&!(run.phase==='break'&&prefs.skipBreak)){run.shot-=dt;if(run.shot<=0){run.shot+=+prefs.every;if(run.shot<0)run.shot=0;shoot()}}
   ses.focus=Math.round(run.focus);if(now-run.saved>8000){run.saved=now;putSession(ses).catch(()=>{})}
+  if(!ses.thumb&&ses.kind!=='timer'&&run.focus>2)ses.thumb=snap();
   tickView();
 };
+function snap(){const v=$('cam');if(!v.videoWidth)return'';const c=document.createElement('canvas');c.width=368;c.height=207;const k=Math.max(368/v.videoWidth,207/v.videoHeight),w=v.videoWidth*k,h=v.videoHeight*k;c.getContext('2d').drawImage(v,(368-w)/2,(207-h)/2,w,h);return c.toDataURL('image/jpeg',.7)}
 function pause(){run.paused=!run.paused;run.last=Date.now();hold(run.paused||(run.phase==='break'&&prefs.skipBreak));tickView()}
 
 async function finish(){
@@ -266,8 +314,8 @@ async function finish(){
   await new Promise(ok=>setTimeout(ok,60));await chain;ses=null;if(s.status==='open')s.status=s.size?'done':'none';
   await putSession(s).catch(()=>{});sound([660,880,990]);
   if(s.status==='frames')await lapse(s);
-  if(s.status==='done'&&prefs.auto){await download(s);say('Saved to your Downloads folder. A copy also stays in Your sessions until you delete it.')}
-  draw();await list();if(up&&s.status==='done')upload(s,10);
+  if(s.status==='done'&&prefs.auto){await download(s);say('Saved to your Downloads folder.');setTimeout(()=>{if($('msg').textContent==='Saved to your Downloads folder.')say('')},7000)}
+  draw();await list();go(s.kind==='timer'?'progress':'videos');if(s.status==='done'&&takes()){if(room.all)give(s);else offer(s)}if(up&&s.status==='done')upload(s,10);
 }
 // pictures to video: played through a canvas at 30 a second and recorded
 async function lapse(s){
@@ -277,7 +325,7 @@ async function lapse(s){
     const first=await createImageBitmap(f[0]),c=document.createElement('canvas');c.width=first.width;c.height=first.height;const g=c.getContext('2d');g.drawImage(first,0,0);
     const mime=type(false),r=new MediaRecorder(c.captureStream(30),{...(mime&&{mimeType:mime}),videoBitsPerSecond:6e6}),out=[];r.ondataavailable=e=>e.data.size&&out.push(e.data);r.start(1000);
     const t0=performance.now();
-    for(let i=0;i<f.length;i++){const b=await createImageBitmap(f[i]);g.drawImage(b,0,0);b.close();$('count').textContent=Math.round((i+1)/f.length*100)+'%';$('bar').style.width=(i+1)/f.length*100+'%';const w=t0+(i+1)*1000/30-performance.now();if(w>0)await new Promise(ok=>setTimeout(ok,w))}
+    for(let i=0;i<f.length;i++){const b=await createImageBitmap(f[i]);g.drawImage(b,0,0);b.close();$('count').textContent=Math.round((i+1)/f.length*100)+'%';ring((i+1)/f.length);const w=t0+(i+1)*1000/30-performance.now();if(w>0)await new Promise(ok=>setTimeout(ok,w))}
     await new Promise(ok=>setTimeout(ok,120));await new Promise(ok=>{r.onstop=ok;r.stop()});
     const blob=new Blob(out,{type:r.mimeType||mime});await dropPieces(s.id);await tx('chunks','readwrite',o=>o.put(blob,key(s.id,0)));
     s.mime=blob.type;s.size=blob.size;s.status='done';await putSession(s);
@@ -292,26 +340,28 @@ async function download(s){const b=await video(s),u=URL.createObjectURL(b),d=new
 async function list(){
   let all=[];try{all=(await allSessions()).sort((a,b)=>b.start-a.start)}catch{}
   urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
-  const rows=all.filter(s=>!(ses&&s.id===ses.id));$('empty').hidden=rows.length>0;
+  const rows=all.filter(s=>!(ses&&s.id===ses.id)&&s.status!=='part');$('empty').hidden=rows.length>0;
   $('list').replaceChildren(...rows.map(s=>{
     if(s.status==='open')s.status='done';
     const when=new Date(s.start).toLocaleString([],{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-    const box=el('div',{className:'item'},el('div',{},el('b',{textContent:s.subject}),el('span',{textContent:when+', '+mins(s.focus)+' of focus'+(s.status==='done'&&s.size?', '+size(s.size):'')}))),act=el('div',{className:'row'});
+    const pic=el('button',{className:'thumb'});pic.setAttribute('aria-label','Watch '+s.subject);if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s.thumb||''))pic.style.backgroundImage='url('+s.thumb+')';if(s.status==='done')pic.innerHTML='<svg viewBox="0 0 22 22"><path d="M5 2l15 9-15 9z"/></svg>';else{pic.disabled=true;pic.classList.add('none');pic.innerHTML='<svg viewBox="0 0 22 22"><circle cx="11" cy="12" r="8"/><path d="M11 8v4l3 2M9 1h4"/></svg>'}
+    const box=el('div',{className:'item'},pic,el('div',{},el('b',{textContent:(s.from?s.from+': ':'')+s.subject}),el('span',{textContent:when+', '+mins(s.focus)+' of focus'+(s.status==='done'&&s.size?', '+size(s.size):s.status==='none'?', no video':'')}))),act=el('div',{className:'row'});
     const get=()=>video(s);
     if(s.status==='done'){
-      act.append(el('button',{textContent:'Watch',onclick:async e=>{const old=box.querySelector('video');if(old){old.remove();e.target.textContent='Watch';return}const u=URL.createObjectURL(await get());urls.push(u);const v=el('video',{controls:true,src:u,playsInline:true});box.append(v);v.play().catch(()=>{});e.target.textContent='Close'}}),
-      el('button',{textContent:'Save video',onclick:()=>download(s)}),s.yt?el('a',{href:'https://studio.youtube.com/video/'+encodeURIComponent(s.yt)+'/edit',target:'_blank',rel:'noopener',textContent:'On YouTube',style:'align-self:center;padding:0 8px'}):el('button',{textContent:linked()?'Upload to YouTube':'Put on YouTube',disabled:!!job,onclick:async()=>{if(linked()){if(!fresh())token().catch(()=>{});upload(s,0);return}open('https://www.youtube.com/upload','_blank','noopener');await download(s);say('The video is in your Downloads folder and YouTube is open in a new tab. Drag the video into that tab, then choose Private, Unlisted or Public.')}}));
+      pic.onclick=async()=>{const old=box.querySelector('video');if(old){old.remove();return}const u=URL.createObjectURL(await get());urls.push(u);const v=el('video',{controls:true,src:u,playsInline:true});box.append(v);v.play().catch(()=>{})};
+      act.append(el('button',{textContent:'Save video',onclick:()=>download(s)}),takes()&&!s.from&&!s.sent?el('button',{textContent:'Send to '+takes().name,disabled:!!giving,onclick:()=>offer(s)}):s.sent?el('span',{textContent:'Sent to '+s.sent,style:'align-self:center'}):'',s.yt?el('a',{href:'https://studio.youtube.com/video/'+encodeURIComponent(s.yt)+'/edit',target:'_blank',rel:'noopener',textContent:'On YouTube',style:'align-self:center;padding:0 8px'}):el('button',{className:linked()?'go':'',textContent:linked()?'Upload to YouTube':'Put on YouTube',disabled:!!job,onclick:async()=>{if(linked()){if(!fresh())token().catch(()=>{});upload(s,0);return}open('https://www.youtube.com/upload','_blank','noopener');await download(s);say('The video is in your Downloads folder and YouTube is open in a new tab. Drag the video into that tab, then choose Private, Unlisted or Public.')}}));
     }
     if(s.status==='frames')act.append(el('button',{textContent:'Make time-lapse',disabled:!!run||busy,onclick:async()=>{if(run||busy)return;await lapse(s);draw();list()}}));
     const has=s.status!=='none',word=has?'Delete video':'Remove';
-    act.append(el('button',{textContent:word,onclick:async e=>{const b=e.target;if(!b.sure){b.sure=true;b.textContent='Delete for good?';setTimeout(()=>{b.sure=false;b.textContent=word},4000);return}
+    act.append(el('button',{className:'quiet',textContent:word,onclick:async e=>{const b=e.target;if(!b.sure){b.sure=true;b.textContent='Delete for good?';setTimeout(()=>{b.sure=false;b.textContent=word},4000);return}
       if(has){await dropPieces(s.id);s.status='none';s.size=0;await putSession(s)}else await tx('sessions','readwrite',o=>o.delete(s.id));list()}}));
     box.append(act);return box}));
-  const by={};for(const s of all)by[dayKey(s.start)]=(by[dayKey(s.start)]||0)+s.focus;
+  const by={};for(const s of all)if(!s.from)by[dayKey(s.start)]=(by[dayKey(s.start)]||0)+s.focus;
   $('today').textContent=mins(by[dayKey(Date.now())]||0);
-  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d}),top=Math.max(3600,...days.map(d=>by[dayKey(d)]||0));
-  $('week').replaceChildren(...days.map(d=>{const v=by[dayKey(d)]||0,i=el('i');i.style.width=v/top*100+'%';return el('div',{className:'day'},el('span',{textContent:d.toLocaleDateString([],{weekday:'short'})}),el('div',{},i),el('em',{textContent:v?mins(v):'0'}))}));
-  try{const q=await navigator.storage.estimate();$('space').textContent='Recordings use '+size(q.usage)+' of this computer\u2019s drive, inside the browser\u2019s own storage. Copies saved to Downloads are separate. Clearing browser data removes the ones kept here.'}catch{}
+  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d}),of=d=>by[dayKey(d)]||0,top=Math.max(3600,...days.map(of));
+  $('total').textContent=mins(days.reduce((a,d)=>a+of(d),0));let n=0;const d0=new Date();if(of(d0)<60)d0.setDate(d0.getDate()-1);while(of(d0)>=60){n++;d0.setDate(d0.getDate()-1)}$('streak').textContent=n;
+  $('week').replaceChildren(...days.map((d,i)=>{const v=of(d),b=el('i');b.style.height=v/top*78+'%';return el('div',{className:i===6?'on':''},el('em',{textContent:v>=3600?(v/3600).toFixed(1).replace('.0','')+' h':v?Math.round(v/60)+' m':''}),b,el('span',{textContent:i===6?'Today':d.toLocaleDateString([],{weekday:'short'})}))}));
+  try{const q=await navigator.storage.estimate();$('space').textContent='Recordings use '+size(q.usage)+' on this computer. Clearing browser data removes them.'}catch{}
 }
 
 $('subject').value=prefs.subject;
@@ -319,7 +369,7 @@ for(const id of ['skipBreak','mic','stamp','auto']){$(id).checked=prefs[id];$(id
 for(const id of ['quality','every']){$(id).value=prefs[id];$(id).onchange=()=>{prefs[id]=$(id).value;keep();draw()}}
 $('device').onchange=()=>{prefs.device=$('device').value;keep();camera()};
 $('camOn').onclick=()=>camera();$('camOff').onclick=()=>{stop();draw()};$('start').onclick=start;$('finish').onclick=finish;$('pause').onclick=pause;
-addEventListener('beforeunload',e=>{if(run||busy||job){e.preventDefault();e.returnValue=''}});
+addEventListener('beforeunload',e=>{if(run||busy||job||giving){e.preventDefault();e.returnValue=''}});
 
 // ---- YouTube: the browser signs in with Google and sends the file straight to YouTube
 const API='https://www.googleapis.com', GSI='https://accounts.google.com/gsi/client', SCOPE='https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
@@ -340,15 +390,15 @@ function reason(b,code){const w=b?.error?.errors?.[0]?.reason||b?.error?.details
 function put(url,blob,from,j){return new Promise(ok=>{const x=j.xhr=new XMLHttpRequest();x.open('PUT',url);if(blob){if(from)x.setRequestHeader('Content-Range','bytes '+from+'-'+(blob.size-1)+'/'+blob.size);x.setRequestHeader('Content-Type',blob.type);x.upload.onprogress=e=>{const k=(from+e.loaded)/blob.size;$('jobBar').style.width=k*100+'%';$('jobText').textContent='Uploading "'+j.name+'" to '+prefs.ytName+', '+Math.floor(k*100)+'%'}}else x.setRequestHeader('Content-Range','bytes */'+j.size);
   x.onloadend=()=>ok({code:x.status,range:x.status===308?x.getResponseHeader('Range'):null,text:x.responseText});x.send(blob?(from?blob.slice(from):blob):null)})}
 async function upload(ses0,wait){
-  if(job){ytSay('Another upload is running. Press Upload to YouTube when it finishes.');return}
-  const s=ses0,j=job={stop:false,name:s.subject,xhr:null},halted=()=>{if(j.stop)throw new Error('Upload cancelled. The video is still in Your sessions.')},nap=ms=>new Promise(ok=>setTimeout(ok,ms));
+  if(job){later.add(ses0.id);ytSay('That video uploads after this one.');return}
+  const s=ses0,see=s.from?'private':prefs.ytSee,j=job={stop:false,name:s.subject,xhr:null},halted=()=>{if(j.stop)throw new Error('Upload cancelled. The video is still in Videos.')},nap=ms=>new Promise(ok=>setTimeout(ok,ms));
   $('job').hidden=false;$('jobBar').style.width='0';ytSay('');list();
   try{
-    for(let i=wait;i>0;i--){$('jobText').textContent='"'+s.subject+'" uploads to '+prefs.ytName+' in '+i+' s ('+prefs.ytSee+')';await nap(1000);halted()}
+    for(let i=wait;i>0;i--){$('jobText').textContent='"'+s.subject+'" uploads to '+prefs.ytName+' in '+i+' s ('+see+')';await nap(1000);halted()}
     $('jobText').textContent='Waiting for Google sign-in…';await token();halted();await channel();halted();
     const blob=await video(s);j.size=blob.size;if(!blob.size)throw new Error('That recording is empty.');
-    const d=new Date(s.start),title=(clean(s.subject.replace(/[<>]/g,''),60)||'Study session')+', '+d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});
-    const open1=await fetch(API+'/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',headers:{Authorization:'Bearer '+tok.v,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Length':blob.size,'X-Upload-Content-Type':blob.type},body:JSON.stringify({snippet:{title,description:'Study session, '+mins(s.focus)+' of focus.',categoryId:'27'},status:{privacyStatus:prefs.ytSee,selfDeclaredMadeForKids:prefs.ytKids==='yes'}})});
+    const d=new Date(s.start),title=(s.from?clean(s.from.replace(/[<>]/g,''),24)+': ':'')+(clean(s.subject.replace(/[<>]/g,''),60)||'Study session')+', '+d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});
+    const open1=await fetch(API+'/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',headers:{Authorization:'Bearer '+tok.v,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Length':blob.size,'X-Upload-Content-Type':blob.type},body:JSON.stringify({snippet:{title,description:'Study session, '+mins(s.focus)+' of focus.'+(s.from?' Recorded and shared by '+clean(s.from.replace(/[<>]/g,''),24)+'.':''),categoryId:'27'},status:{privacyStatus:see,selfDeclaredMadeForKids:prefs.ytKids==='yes'}})});
     if(!open1.ok)throw new Error(reason(await open1.json().catch(()=>({})),open1.status));
     const url=open1.headers.get('Location');if(!url)throw new Error('YouTube did not start the upload. Try again.');
     let from=0,tries=0,res;
@@ -358,20 +408,27 @@ async function upload(ses0,wait){
       if(++tries>8)throw new Error('The internet connection kept dropping. Press Upload to YouTube to try again.');
       $('jobText').textContent='Connection dropped. Trying again…';await nap(Math.min(30000,1000*2**tries));halted();
       const q=await put(url,null,0,j);if(q.code===200||q.code===201){res=q;break}if(q.code===308){const m=/-(\d+)$/.exec(q.range||'');const next=m?+m[1]+1:0;if(next>from)tries=0;from=next}}
-    const v=JSON.parse(res.text);s.yt=clean(v.id,40);await putSession(s);ytSay('"'+title+'" is on '+prefs.ytName+' as '+(v.status?.privacyStatus||prefs.ytSee)+'. YouTube may need a few minutes to process it.');
-  }catch(e){ytSay(e instanceof TypeError?'YouTube could not be reached. Check your internet, then press Upload to YouTube.':e.message)}
-  finally{job=null;$('job').hidden=true;list()}
+    const v=JSON.parse(res.text);s.yt=clean(v.id,40);await putSession(s);ytSay('"'+title+'" is on '+prefs.ytName+' as '+(v.status?.privacyStatus||see)+'. YouTube may need a few minutes to process it.');
+  }catch(e){skip.add(s.id);ytSay(e instanceof TypeError?'YouTube could not be reached. Check your internet, then press Upload to YouTube.':e.message)}
+  finally{later.delete(s.id);job=null;$('job').hidden=true;list();drain()}
 }
+var later=new Set(),skip=new Set();
+async function drain(){   // videos from the room, then any of yours that had to wait
+  if(!linked()||job)return;let all=[];try{all=await allSessions()}catch{}
+  const w=all.filter(s=>s.status==='done'&&!s.yt&&!skip.has(s.id)&&(s.from||later.has(s.id))).sort((a,b)=>a.start-b.start);
+  if(job)return;$('queue').hidden=!w.length||!!fresh();$('queueText').textContent=w.length===1?'1 video is waiting to upload. Google needs your click first.':w.length+' videos are waiting to upload. Google needs your click first.';
+  if(w.length&&fresh())upload(w[0],0)}
+$('queueGo').onclick=()=>token().then(drain).catch(e=>ytSay(e.message));
 $('jobStop').onclick=()=>{if(job){job.stop=true;job.xhr?.abort()}};
 function tube(){const web=location.protocol.startsWith('http'),on=linked();$('ytForm').hidden=on||!web;$('ytOn').hidden=!on;$('ytName').textContent='Connected to '+prefs.ytName;$('ytIntro').textContent=web?'When you finish a session, the video goes straight to your channel.':'Automatic uploads work once this page is at a web address, because Google does not allow sign-in from a file. Until then, use Put on YouTube next to a session.';
-  for(const id of ['ytSee','ytKids'])$(id).value=prefs[id];$('ytAuto').checked=prefs.ytAuto;if(web&&prefs.ytCid)gsi().catch(()=>{})}
+  for(const id of ['ytSee','ytKids'])$(id).value=prefs[id];$('ytAuto').checked=prefs.ytAuto;$('ytTake').checked=prefs.ytTake;drain();if(web&&prefs.ytCid)gsi().catch(()=>{})}
 $('ytChan').value=prefs.ytChan;$('ytCid').value=prefs.ytCid;
 $('ytForm').onsubmit=async e=>{e.preventDefault();const c=/UC[\w-]{22}/.exec($('ytChan').value)?.[0],g=$('ytCid').value.trim();
   if(!c)return ytSay('Paste your channel link from YouTube Studio. It contains an ID that starts with UC.');if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(g))return ytSay('The Google client ID ends in .apps.googleusercontent.com. Do not paste the client secret.');
   prefs.ytChan=c;prefs.ytCid=g;tok=null;keep();$('ytGo').disabled=true;ytSay('Finish signing in in the Google window.');
   try{await token();prefs.ytName=await channel();keep();ytSay('')}catch(x){ytSay(x instanceof TypeError?'YouTube could not be reached. Check your internet, then try again.':x.message)}$('ytGo').disabled=false;tube();list()};
 $('ytOff').onclick=()=>{if(job)return ytSay('Wait for the upload to finish, or cancel it first.');try{if(tok)google.accounts.oauth2.revoke(tok.v,()=>{})}catch{}tok=null;prefs.ytName='';keep();tube();list()};
-for(const id of ['ytSee','ytKids'])$(id).onchange=()=>{prefs[id]=$(id).value;keep()};$('ytAuto').onchange=()=>{prefs.ytAuto=$('ytAuto').checked;keep()};
+for(const id of ['ytSee','ytKids'])$(id).onchange=()=>{prefs[id]=$(id).value;keep()};$('ytAuto').onchange=()=>{prefs.ytAuto=$('ytAuto').checked;keep()};$('ytTake').onchange=()=>{prefs.ytTake=$('ytTake').checked;keep();if(room)status()};
 
 // ---- study rooms: cameras go straight between browsers; a public matchmaking server only introduces them
 const PRE='study-recorder-', MAX=6, OPTS={debug:0};
@@ -383,21 +440,21 @@ let libp=null;const lib=()=>window.Peer?Promise.resolve():libp??=new Promise((ok
 function track(){const t=stream?.getVideoTracks()[0];if(t)return t;if(!blank){const c=document.createElement('canvas');c.width=160;c.height=90;c.getContext('2d').fillRect(0,0,160,90);blank=c.captureStream(1).getVideoTracks()[0]}return blank}
 function slim(p){const x=p.call?.peerConnection?.getSenders().find(z=>z.track?.kind==='video');if(!x)return;try{const q=x.getParameters();if(q.encodings?.length){q.encodings[0].maxBitrate=350e3;q.encodings[0].scaleResolutionDownBy=Math.max(1,(x.track.getSettings().height||360)/360);x.setParameters(q).catch(()=>{})}}catch{}}
 function retrack(){if(!room)return;for(const p of room.people.values()){const x=p.call?.peerConnection?.getSenders().find(z=>z.track?.kind==='video');x?.replaceTrack(track()).then(()=>slim(p)).catch(()=>{})}status();tiles()}
-const myState=()=>({t:'st',phase:run?(run.paused?'Paused':run.phase==='focus'?'Focus':'Break'):'Not started',focus:Math.floor(run?.focus||0),subject:run?ses?.subject||'':'',cam:!!stream});
+const myState=()=>({t:'st',phase:run?(run.paused?'Paused':run.phase==='focus'?'Focus':'Break'):'Not started',focus:Math.floor(run?.focus||0),subject:run?ses?.subject||'':'',cam:!!stream,...(room?.host&&{takes:linked()&&prefs.ytTake?prefs.ytName:''})});
 const send=(c,m)=>{try{if(c?.open)c.send(m)}catch{}};
 const cast=(m,not)=>{for(const [id,p] of room.people)if(id!==not)send(p.conn,m)};
 function status(){if(!room?.ready)return;const m=myState();room.host?cast({...m,id:room.peer.id}):send(room.link,m)}
-setInterval(()=>{if(room?.ready){status();tiles()}},2000);
+setInterval(()=>{if(room?.ready){status();tiles();if(room.host)count('me',room.name,run?.focus||0)}},2000);
 const state=m=>({phase:clean(m.phase,12),focus:Math.max(0,Math.min(1e6,+m.focus||0)),subject:clean(m.subject,80),cam:!!m.cam});
 function wire(id,call){const p=room.people.get(id);if(!p)return call.close();p.call=call;call.on('stream',z=>{p.stream=z;slim(p);setTimeout(()=>slim(p),1500);tiles()})}
 function drop(id){const p=room?.people.get(id);if(!p)return;room.people.delete(id);try{p.call?.close();p.conn?.close()}catch{}if(room.host)cast({t:'left',id});tiles()}
-function leave(why){const r=room;if(!r)return;if(r.host)cast({t:'bye'});room=null;setTimeout(()=>r.peer?.destroy(),r.host?250:0);$('tiles').replaceChildren();$('asks').replaceChildren();panel();tell(typeof why==='string'?why:'')}
-function panel(){const on=!!room;$('lobby').hidden=on;$('inside').hidden=!on;if(!on)return;const web=location.protocol.startsWith('http');
-  $('code').textContent=nice(room.code);$('copy').textContent=web?'Copy invite link':'Copy room code';
-  $('how').textContent=!room.ready?(room.host?'Opening the room…':room.asked?'Waiting for the room owner to let you in…':'Looking for the room…'):room.host?(web?'Send the link only to people you know.':'Send this code and the study-recorder.html file to people you know. They open the file and enter the code.')+' Keep this page open: the room closes when you leave.':'You are in. People in the room see your camera, first name, subject and study time.'}
+function leave(why){const r=room;if(!r)return;if(r.host)cast({t:'bye'});room=null;$('give').replaceChildren();list();setTimeout(()=>r.peer?.destroy(),r.host?250:0);$('tiles').replaceChildren();$('asks').replaceChildren();panel();tell(typeof why==='string'?why:'')}
+function panel(){const on=!!room;$('strip').hidden=!room?.ready;$('lobby').hidden=on;$('inside').hidden=!on;if(!on)return;const web=location.protocol.startsWith('http');
+  $('code').textContent=nice(room.code);$('recode').hidden=!room.host;$('copy').textContent=web?'Copy invite link':'Copy room code';
+  $('how').textContent=!room.ready?(room.host?'Opening the room…':room.asked?'Waiting for the room owner to let you in…':'Looking for the room…'):room.host?(web?'Send the link only to people you know.':'Send this code and the website file to people you know. They open the file and enter the code.')+' Your code stays the same every time. Keep this page open: the room closes when you leave.':'You are in. People in the room see your camera, first name, subject and study time. The room owner keeps a record of names and study time.'}
 function asks(){$('asks').replaceChildren(...[...room.wait].map(([id,w])=>el('div',{className:'ask'},el('b',{textContent:w.name+' wants to join'}),el('button',{className:'yes',textContent:'Let in',onclick:()=>{room.wait.delete(id);if(room.people.size+1>=MAX){send(w.conn,{t:'full'})}else{const who=[{id:room.peer.id,name:room.name},...[...room.people].map(([i,p])=>({id:i,name:p.name}))];cast({t:'new',id,name:w.name});room.people.set(id,{name:w.name,conn:w.conn});send(w.conn,{t:'in',people:who})}asks();tiles()}}),el('button',{textContent:'No',onclick:()=>{room.wait.delete(id);send(w.conn,{t:'no'});asks()}}))))}
 function tiles(){
-  if(!room?.ready)return;const box=$('tiles'),all=[['me',{name:room.name+' (you)',stream,st:myState()}],...room.people];
+  if(!room?.ready)return;$('stripText').textContent=room.people.size?'Studying with you':'Your room is open. Friends appear here when you let them in.';const box=$('tiles'),all=[['me',{name:room.name+' (you)',stream,st:myState()}],...room.people];
   for(const k of [...box.children])if(!all.some(([id])=>id===k.dataset.id))k.remove();
   for(const [id,p] of all){
     let k=[...box.children].find(z=>z.dataset.id===id);
@@ -409,14 +466,14 @@ function tiles(){
   }
 }
 async function enter(host,code){
-  const name=clean($('myName').value,24);if(!name){tell('Type your first name so others know who you are.');$('myName').focus();return}
+  const name=clean($('myName').value,24);if(!name){go('room');tell('Type your first name so others know who you are.');$('myName').focus();return}
   if(framed){tell(PREVIEW);return}
   prefs.name=name;keep();tell('');$('make').disabled=$('join').disabled=true;
   try{await lib()}catch{tell('Rooms need the internet. Check your connection, then try again.');return}finally{$('make').disabled=$('join').disabled=false}
   const peer=host?new Peer(PRE+code,OPTS):new Peer(OPTS),r=room={host,code,name,peer,people:new Map(),wait:new Map(),early:new Map(),ready:false,asked:false};panel();
   const mine=()=>room===r;
   peer.on('disconnected',()=>{if(mine())setTimeout(()=>{try{if(mine()&&!peer.destroyed)peer.reconnect()}catch{}},2000)});
-  peer.on('error',e=>{if(!mine())return;if(e.type==='peer-unavailable'){if(!r.ready)leave('No open room has that code. Check it, and make sure your friend still has their page open.');return}
+  peer.on('error',e=>{if(!mine())return;if(e.type==='unavailable-id'){leave('Your room is open in another tab, or has only just closed. Wait a minute, then try again.');return}if(e.type==='peer-unavailable'){if(!r.ready)leave('No open room has that code. Check it, and make sure your friend still has their page open.');return}
     if(!r.ready)leave(e.type==='browser-incompatible'?'This browser cannot join rooms. Use Chrome or Edge.':'The room could not connect. Check your internet, then try again.')});
   peer.on('call',call=>{if(!mine())return call.close();if(r.people.has(call.peer)){call.answer(new MediaStream([track()]));wire(call.peer,call)}else if(!host){r.early.set(call.peer,call);setTimeout(()=>{if(r.early.delete(call.peer))call.close()},8000)}else call.close()});
   peer.on('open',()=>{
@@ -426,23 +483,71 @@ async function enter(host,code){
     link.on('open',()=>{r.asked=true;panel()});
     link.on('close',()=>{if(mine())leave('The room has closed.')});
     link.on('data',m=>{if(!mine()||!m)return;
-      if(m.t==='in'&&!r.ready&&Array.isArray(m.people)){r.ready=true;for(const q of m.people.slice(0,MAX)){const id=clean(q.id,80);r.people.set(id,{name:clean(q.name,24)||'Guest'});const c=peer.call(id,new MediaStream([track()]));if(c)wire(id,c)}panel();status();tiles()}
+      if(m.t==='in'&&!r.ready&&Array.isArray(m.people)){r.ready=true;for(const q of m.people.slice(0,MAX)){const id=clean(q.id,80);r.people.set(id,{name:clean(q.name,24)||'Guest'});const c=peer.call(id,new MediaStream([track()]));if(c)wire(id,c)}panel();status();tiles();go('study')}
       else if(m.t==='new'){const id=clean(m.id,80);r.people.set(id,{name:clean(m.name,24)||'Guest'});const c=r.early.get(id);if(c){r.early.delete(id);c.answer(new MediaStream([track()]));wire(id,c)}tiles()}
-      else if(m.t==='st'){const p=r.people.get(m.id);if(p)p.st=state(m)}
+      else if(m.t==='st'){const p=r.people.get(m.id);if(p)p.st=state(m);if(p&&m.id===PRE+code&&typeof m.takes==='string'){const had=r.takes;r.takes=m.takes?{name:p.name,channel:clean(m.takes,80)}:null;if(!!had!==!!r.takes)list()}}
       else if(m.t==='left')drop(m.id);
       else if(m.t==='no')leave('The room owner did not let you in.');else if(m.t==='full')leave('That room is full.');else if(m.t==='out')leave('You were removed from the room.');else if(m.t==='bye')leave('The room has closed.')});
   });
   if(host)peer.on('connection',conn=>{
-    if(!mine())return conn.close();const id=conn.peer;
+    if(!mine())return conn.close();if(conn.label==='recording')return take(conn,r);const id=conn.peer;
     conn.on('open',()=>{if(!mine())return;if(r.people.size+1>=MAX||r.wait.size>=10){send(conn,{t:'full'});return}r.wait.set(id,{conn,name:clean(conn.metadata?.name,24)||'Guest'});sound([720]);asks()});
-    conn.on('data',m=>{const p=mine()&&r.people.get(id);if(p&&p.conn===conn&&m?.t==='st'){p.st=state(m);cast({t:'st',id,...p.st},id)}});
+    conn.on('data',m=>{const p=mine()&&r.people.get(id);if(p&&p.conn===conn&&m?.t==='st'){p.st=state(m);count(id,p.name,p.st.focus);cast({t:'st',id,...p.st},id)}});
     conn.on('close',()=>{if(!mine())return;if(r.wait.get(id)?.conn===conn){r.wait.delete(id);asks()}if(r.people.get(id)?.conn===conn)drop(id)});
   });
 }
-$('myName').value=prefs.name;$('make').onclick=()=>enter(true,newCode());$('leave').onclick=()=>leave();
+
+// ---- recordings people agree to give: sent straight to the room owner's browser, never through a server
+var giving=null;
+function takes(){return room&&!room.host&&room.ready?room.takes:null}
+function offer(x){const t=takes();if(!t||giving)return;
+  const all=el('input',{type:'checkbox'});
+  $('give').replaceChildren(el('div',{className:'ask'},el('b',{textContent:'Send "'+x.subject+'" to '+t.name+'?'}),el('p',{textContent:'This video of you will go on '+t.name+'\u2019s YouTube channel, "'+t.channel+'". It is uploaded as Private, but '+t.name+' keeps a copy and controls the channel. To have it removed later, you must ask '+t.name+'. If you are under 18, ask a parent first.'}),
+    el('label',{className:'tick'},all,'Also send every recording I finish while I am in this room'),
+    el('button',{className:'yes',textContent:'I agree, send it',onclick:()=>{if(room)room.all=all.checked;give(x)}}),el('button',{textContent:'Do not send',onclick:()=>$('give').replaceChildren()})));
+  $('give').scrollIntoView({block:'center'})}
+async function give(x){const t=takes(),r=room;if(!t||giving)return;const g=giving={};list();
+  const line=el('b',{textContent:'Connecting to '+t.name+'\u2026'}),bar=el('div'),stopB=el('button',{textContent:'Stop sending',onclick:()=>{g.stop=true;c?.close()}});$('give').replaceChildren(el('div',{className:'ask'},line,el('div',{className:'meter'},bar),stopB));
+  let c,end='The video was not sent. It is still in Videos, so you can try again.';
+  try{const b=await video(x);c=r.peer.connect(PRE+r.code,{label:'recording',serialization:'raw',reliable:true});
+    let on;const heard=[],next=()=>new Promise((ok,no)=>{if(heard.length)return ok(heard.shift());const to=setTimeout(()=>no(new Error('slow')),60e3);on=m=>{clearTimeout(to);on=null;m===null?no(new Error('closed')):ok(m)}});
+    c.on('data',m=>{if(typeof m==='string')on?on(m):heard.push(m)});c.on('close',()=>{g.shut=true;on?.(null)});c.on('error',()=>{g.shut=true;on?.(null)});
+    await new Promise((ok,no)=>{c.on('open',ok);setTimeout(()=>no(new Error('slow')),30e3)});
+    c.send(JSON.stringify({subject:x.subject,start:x.start,focus:x.focus,size:b.size,mime:b.type}));
+    const a=await next();if(a!=='ok'){end=a==='busy'?t.name+' is still receiving your last video. Try again soon.':t.name+' is not accepting recordings right now.';throw 0}
+    const dc=c.dataChannel;for(let o=0;o<b.size;){const part=await b.slice(o,o+4e6).arrayBuffer();for(let i=0;i<part.byteLength;i+=48e3){while(dc.bufferedAmount>2e6&&!g.shut)await new Promise(ok=>setTimeout(ok,15));if(g.shut||g.stop)throw 0;c.send(part.slice(i,i+48e3))}o+=part.byteLength;bar.style.width=o/b.size*100+'%';line.textContent='Sending to '+t.name+', '+Math.floor(o/b.size*100)+'%. Keep this page open.'}
+    c.send('end');if(await next()!=='got')throw 0;x.sent=t.name;await putSession(x);end='Sent to '+t.name+'. You still have your own copy.';
+  }catch{}
+  try{c?.close()}catch{}giving=null;$('give').replaceChildren(el('div',{className:'ask'},el('b',{textContent:end}),el('button',{textContent:'OK',onclick:()=>$('give').replaceChildren()})));list()}
+function take(conn,r){const id=conn.peer,p=r.people.get(id),bye=w=>{try{conn.send(w)}catch{}setTimeout(()=>conn.close(),500)};
+  let x=null,buf=[],held=0,k=0,got=0,write=Promise.resolve(),done=false;
+  const flush=()=>{if(!held)return;const b=new Blob(buf),i=k++,sid=x.id;buf=[];held=0;write=write.then(()=>tx('chunks','readwrite',o=>o.put(b,key(sid,i))))};
+  const scrap=async()=>{if(!x||done)return;done=true;const sid=x.id;await write.catch(()=>{});await dropPieces(sid).catch(()=>{});await tx('sessions','readwrite',o=>o.delete(sid)).catch(()=>{})};
+  conn.on('close',()=>{if(p)p.taking=false;scrap()});
+  conn.on('data',async m=>{
+    if(done)return;
+    if(!x){if(!p||room!==r||!linked()||!prefs.ytTake)return bye('no');if(p.taking)return bye('busy');let h;try{h=JSON.parse(m)}catch{return bye('no')}
+      const n=+h.size,mime=h.mime==='video/mp4'?'video/mp4':h.mime==='video/webm'?'video/webm':'';if(!(n>0&&n<2e10)||!mime)return bye('no');
+      p.taking=true;const at=+h.start;x={id:'s'+Date.now()+'-'+Math.floor(Math.random()*1e6),from:p.name,subject:clean(h.subject,80)||'Study session',start:at>Date.now()-6048e5&&at<=Date.now()+36e5?at:Date.now(),focus:Math.max(0,Math.min(86400,Math.round(+h.focus)||0)),kind:'video',size:n,mime,status:'part'};
+      try{await putSession(x);conn.send('ok');tell('Receiving a video from '+p.name+'. Keep this page open.')}catch{done=true;bye('no')}return}
+    if(typeof m!=='string'){const len=m.byteLength||0;got+=len;if(!len||got>x.size)return scrap().then(()=>conn.close());buf.push(m);held+=len;if(held>4e6)flush();return}
+    if(m==='end'){flush();try{await write;if(got!==x.size)throw 0;done=true;x.status='done';await putSession(x);bye('got');tell(p.name+'\u2019s video "'+x.subject+'" has arrived.');list();drain()}catch{done=false;await scrap();bye('bad')}}
+  })}
+// ---- the group's study time, counted by the room owner's page
+let book={};try{book=JSON.parse(localStorage.getItem('study-group')||'{}')}catch{}
+const seen=new Map();
+function count(id,name,focus){const now=Date.now(),l=seen.get(id);seen.set(id,{focus,now});if(!l)return;const d=focus-l.focus;if(d<=0||d>(now-l.now)/1000+5)return;const k=dayKey(now),o=Object.hasOwn(book,k)?book[k]:book[k]={};o['_'+name]=(o['_'+name]||0)+d;
+  const old=dayKey(now-60*864e5);for(const q in book)if(q<old)delete book[q];try{localStorage.setItem('study-group',JSON.stringify(book))}catch{}board()}
+function board(){const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return dayKey(d)}),sum=new Map();for(const k of days)for(const n in book[k]||{}){const v=sum.get(n)||[0,0];if(k===days[0])v[0]+=book[k][n];v[1]+=book[k][n];sum.set(n,v)}
+  $('log').hidden=!sum.size;const row=(...t)=>el('div',{className:'log'},...t.map(x=>el('span',{textContent:x})));
+  $('logRows').replaceChildren(row('Name','Today','7 days'),...[...sum].sort((a,b)=>b[1][1]-a[1][1]).map(([n,v])=>row(n.slice(1),mins(v[0]),mins(v[1]))))}
+$('logClear').onclick=e=>{const b=e.target;if(!b.sure){b.sure=true;b.textContent='Clear for good?';setTimeout(()=>{b.sure=false;b.textContent='Clear group record'},4000);return}book={};try{localStorage.removeItem('study-group')}catch{}board()};
+allSessions().then(a=>Promise.all(a.filter(x=>x.status==='part').map(async x=>{await dropPieces(x.id);await tx('sessions','readwrite',o=>o.delete(x.id))}))).catch(()=>{});
+board();
+$('myName').value=prefs.name;$('make').onclick=()=>{prefs.room||=newCode();enter(true,prefs.room)};$('recode').onclick=()=>{leave();prefs.room=newCode();keep();enter(true,prefs.room)};$('leave').onclick=()=>leave();
 $('joinForm').onsubmit=e=>{e.preventDefault();const c=norm($('codeIn').value);if(c.length!==10){tell('Room codes have 10 letters and numbers, like abcd-efgh-jk.');return}enter(false,c)};
 $('copy').onclick=async()=>{const b=$('copy'),web=location.protocol.startsWith('http'),t=web?location.href.split('#')[0]+'#room='+room.code:nice(room.code),was=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Select the code to copy it'}setTimeout(()=>b.textContent=was,1800)};
-if(/^#room=/.test(location.hash)){$('codeIn').value=nice(norm(location.hash));tell('You were invited to a room. Type your first name, then press Join.')}
+if(/^#room=/.test(location.hash)){$('codeIn').value=nice(norm(location.hash));go('room');tell('You were invited to a room. Type your first name, then press Join.')}
 addEventListener('pagehide',()=>{if(room){if(room.host)cast({t:'bye'});room.peer.destroy()}});
 tube();draw();list();if(framed)say(PREVIEW);
 }
